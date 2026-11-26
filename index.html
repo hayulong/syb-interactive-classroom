@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYB 智慧创业培训 | 创办你的企业 · 十步互动课堂</title>
+<style>
+:root{
+  --navy:#0b1e3d; --navy2:#12315e; --blue:#1565d8; --cyan:#00b8d4; --cyan2:#00e0c6;
+  --ink:#1c2b3a; --muted:#5b7089; --bg:#f2f6fb; --card:#ffffff; --line:#dde7f2;
+  --good:#0eaf6a; --bad:#e2504c; --warn:#f5a623;
+  --shadow:0 6px 24px rgba(13,42,84,.10); --shadow-lg:0 16px 48px rgba(13,42,84,.18);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem}
+
+/* ===== 顶部导航 ===== */
+.nav{position:sticky;top:0;z-index:100;background:rgba(11,30,61,.92);backdrop-filter:blur(10px);box-shadow:0 2px 16px rgba(7,20,44,.35)}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.12rem;letter-spacing:.5px;white-space:nowrap}
+.logo .badge{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;box-shadow:0 4px 14px rgba(0,184,212,.45)}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:#bcd0ea;text-decoration:none;font-size:.95rem;padding:8px 14px;border-radius:10px;white-space:nowrap;transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-links a.active{color:#04203a;background:linear-gradient(135deg,var(--cyan2),var(--cyan));font-weight:700;box-shadow:0 3px 12px rgba(0,184,212,.4)}
+
+/* ===== 视图切换 ===== */
+.view{display:none;animation:fadeIn .35s ease}
+.view.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+
+/* ===== 首页 Hero ===== */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 45%,#0d4d8f 100%);border-radius:24px;color:#fff;padding:52px 40px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,224,198,.28),transparent 70%)}
+.hero::before{content:"";position:absolute;left:30%;bottom:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(21,101,216,.35),transparent 70%)}
+.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:900;letter-spacing:1px;margin-bottom:14px}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c6d8f0;max-width:640px;font-size:1.04rem;position:relative;z-index:1}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative;z-index:1}
+.hero-tags span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:.85rem;color:#dcecff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:12px 26px;font-size:1rem;font-weight:700;transition:.2s;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04203a;box-shadow:0 6px 20px rgba(0,184,212,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,184,212,.55)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-cta{display:flex;gap:14px;margin-top:28px;position:relative;z-index:1;flex-wrap:wrap}
+
+/* ===== 通用区块 ===== */
+.sec-title{display:flex;align-items:baseline;gap:12px;margin:42px 0 18px}
+.sec-title h2{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.sec-title small{color:var(--muted);font-size:.92rem}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--line);transition:.25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+
+/* 十步路线图 */
+.step-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:8px}
+.step-card{position:relative;background:var(--card);border-radius:var(--radius);padding:20px 18px 18px;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;transition:.25s;overflow:hidden}
+.step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--cyan)}
+.step-num{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;font-weight:900;font-size:1.15rem;margin-bottom:10px}
+.step-card h3{font-size:1.02rem;font-weight:800;color:var(--navy);line-height:1.45;margin-bottom:6px}
+.step-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.step-card .arrow{position:absolute;right:14px;top:18px;color:var(--cyan);font-weight:900;opacity:0;transition:.2s}
+.step-card:hover .arrow{opacity:1}
+
+/* 数据卡 */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:18px}
+.stat{background:var(--card);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.stat b{display:block;font-size:1.9rem;font-weight:900;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* ===== 课程页 ===== */
+.course-layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.course-layout{grid-template-columns:1fr}}
+.step-nav{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:12px;position:sticky;top:78px}
+@media(max-width:900px){.step-nav{position:static;display:flex;overflow-x:auto;gap:8px;scrollbar-width:none}.step-nav::-webkit-scrollbar{display:none}}
+.step-nav button{display:flex;width:100%;align-items:center;gap:10px;background:transparent;border:none;text-align:left;padding:11px 12px;border-radius:11px;font-size:.92rem;color:var(--ink);transition:.2s;white-space:nowrap}
+.step-nav button .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:30px;border-radius:9px;background:#e8f0fa;color:var(--blue);font-weight:800;font-size:.85rem}
+.step-nav button:hover{background:#f0f6ff}
+.step-nav button.on{background:linear-gradient(135deg,#0d4d8f,var(--blue));color:#fff;box-shadow:0 4px 14px rgba(21,101,216,.35)}
+.step-nav button.on .n{background:rgba(255,255,255,.22);color:#fff}
+.lesson{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:30px}
+@media(max-width:600px){.lesson{padding:20px}}
+.lesson-head{display:flex;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:2px dashed var(--line);margin-bottom:22px;flex-wrap:wrap}
+.lesson-head .big{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--navy2),var(--cyan));color:#fff;font-weight:900;font-size:1.6rem;box-shadow:0 8px 22px rgba(0,184,212,.35)}
+.lesson-head h2{font-size:1.4rem;font-weight:900;color:var(--navy)}
+.lesson-head .q{color:var(--cyan);font-weight:700;font-size:.95rem;margin-top:2px}
+.kblock{margin-bottom:22px}
+.kblock>h4{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:800;color:var(--navy);margin-bottom:12px}
+.kblock>h4::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.kblock ul{list-style:none;display:grid;gap:8px}
+.kblock li{background:#f4f8fd;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.95rem}
+.kblock li b{color:var(--navy)}
+.kblock.cols2 ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tip-box{background:linear-gradient(135deg,rgba(0,184,212,.08),rgba(21,101,216,.08));border:1px solid rgba(0,184,212,.3);border-radius:14px;padding:16px 18px;font-size:.95rem;margin-top:6px}
+.tip-box b{color:var(--blue)}
+.case-box{background:#fffbf2;border:1px solid #f3ddb0;border-radius:14px;padding:18px;margin-top:10px}
+.case-box h5{color:#9a6b0a;font-size:.98rem;margin-bottom:8px}
+.case-box p{font-size:.93rem;color:#5c4a22}
+.reveal{margin-top:12px;border:none;background:linear-gradient(135deg,#f5a623,#f3792b);color:#fff;font-weight:700;border-radius:10px;padding:9px 18px;font-size:.9rem}
+.answer{display:none;margin-top:12px;background:#fff;border:1px dashed #f3ddb0;border-radius:10px;padding:14px;font-size:.92rem;color:#5c4a22}
+.answer.show{display:block;animation:fadeIn .3s}
+.pill{display:inline-block;background:#e6f7fb;color:#077e94;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700;margin-right:6px}
+
+/* ===== 测验 ===== */
+.quiz-shell{max-width:820px;margin:0 auto}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.quiz-meta select,.quiz-meta button{padding:9px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:.95rem}
+.progress{height:10px;background:#e2ebf5;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;transition:width .4s}
+.q-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:28px}
+.q-card h3{font-size:1.12rem;font-weight:800;color:var(--navy);margin-bottom:20px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#f4f8fd;border:2px solid transparent;border-radius:12px;padding:13px 16px;margin-bottom:10px;font-size:.98rem;transition:.18s;color:var(--ink)}
+.opt .k{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;border-radius:8px;background:#dbe8f7;color:var(--blue);font-weight:800;font-size:.88rem}
+.opt:hover{border-color:var(--cyan);background:#eefafd}
+.opt.correct{border-color:var(--good);background:#e9fbf2}
+.opt.correct .k{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fdeeed}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.explain{display:none;margin-top:16px;background:#eefafd;border:1px solid #bfe9f2;border-radius:12px;padding:14px 16px;font-size:.92rem;color:#0b5c6b}
+.explain.show{display:block;animation:fadeIn .3s}
+.quiz-actions{display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap}
+.quiz-actions button{border:none;border-radius:11px;padding:11px 24px;font-weight:700;font-size:.95rem}
+.next-btn{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04203a}
+.prev-btn{background:#e2ebf5;color:var(--navy)}
+.result-hero{text-align:center;padding:40px 20px}
+.score-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:var(--blue);background:conic-gradient(var(--cyan) calc(var(--p)*1%),#e2ebf5 0)}
+.score-ring i{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+.review-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;text-align:left;font-size:.92rem}
+.review-item.ok{border-left:4px solid var(--good)}
+.review-item.no{border-left:4px solid var(--bad)}
+
+/* ===== SWOT ===== */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.swot-grid{grid-template-columns:1fr}}
+.swot-cell{border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.swot-cell h4{font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.swot-cell small{display:block;margin-bottom:10px;opacity:.8}
+.swot-cell textarea{width:100%;min-height:110px;border:none;border-radius:10px;padding:12px;font-size:.92rem;resize:vertical;background:rgba(255,255,255,.85);outline:none}
+.swot-cell.s{background:linear-gradient(150deg,#0eaf6a,#089a63);color:#fff}
+.swot-cell.w{background:linear-gradient(150deg,#e2504c,#c73b46);color:#fff}
+.swot-cell.o{background:linear-gradient(150deg,#1565d8,#0d4d8f);color:#fff}
+.swot-cell.t{background:linear-gradient(150deg,#7a5af5,#5b3fd6);color:#fff}
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.strat{background:var(--card);border-radius:14px;padding:18px;border-top:4px solid var(--cyan);box-shadow:var(--shadow)}
+.strat h5{font-size:1rem;color:var(--navy);margin-bottom:6px}
+.strat p{font-size:.88rem;color:var(--muted)}
+
+/* ===== 适合度测评 ===== */
+.test-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+.test-item .no{color:var(--cyan);font-weight:900;min-width:32px}
+.test-item p{flex:1;font-size:.94rem}
+.test-item .yn{display:flex;gap:6px}
+.test-item button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 16px;font-weight:700;color:var(--muted);transition:.15s;font-size:.88rem}
+.test-item button.sel-yes{background:var(--good);border-color:var(--good);color:#fff}
+.test-item button.sel-no{background:#e2ebf5;border-color:#c6d5e6;color:var(--navy)}
+.band{border-radius:16px;padding:20px;margin-top:16px;text-align:center;color:#fff}
+.band h3{font-size:1.3rem;margin-bottom:6px}
+
+/* ===== 工具箱 ===== */
+.tool-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tool-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-size:.93rem;font-weight:700;color:var(--muted);transition:.2s}
+.tool-tabs button.on{background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(21,101,216,.3)}
+.tool-panel{display:none}
+.tool-panel.on{display:block;animation:fadeIn .3s}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.9rem;font-weight:700;color:var(--navy)}
+.field .hint{font-size:.78rem;color:var(--muted);font-weight:400}
+.field input{padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;outline:none;width:100%}
+.field input:focus{border-color:var(--cyan)}
+.calc-btn{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04203a;border:none;border-radius:12px;padding:13px 30px;font-size:1rem;font-weight:800;box-shadow:0 6px 18px rgba(0,184,212,.35)}
+.calc-btn:hover{transform:translateY(-2px)}
+.result-box{background:linear-gradient(135deg,var(--navy),#0d4d8f);color:#fff;border-radius:14px;padding:22px;margin-top:18px}
+.result-box .big{font-size:2rem;font-weight:900;color:var(--cyan2)}
+.result-box table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
+.result-box td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.15)}
+.result-box td:last-child{text-align:right;font-weight:700}
+.formula{background:#f4f8fd;border-radius:10px;padding:10px 14px;font-size:.88rem;color:var(--blue);margin-bottom:16px;border-left:3px solid var(--cyan)}
+
+footer{background:var(--navy);color:#8fa8c9;text-align:center;padding:28px 18px;font-size:.85rem;margin-top:40px}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 24px;border-radius:12px;font-size:.92rem;box-shadow:var(--shadow-lg);opacity:0;transition:.35s;z-index:999;pointer-events:none}
+.toast.show{transform:translateX(-50%);opacity:1}
+
+
+/* ===================== 快速自测：子标签 ===================== */
+.qz-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px;padding:5px;background:#e6eef8;border-radius:999px}
+.qz-tabs button{flex:1;min-width:118px;border:none;background:transparent;border-radius:999px;padding:10px 14px;font-size:.92rem;font-weight:800;color:var(--muted);transition:.2s}
+.qz-tabs button:hover{color:var(--navy)}
+.qz-tabs button.on{background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;box-shadow:0 4px 14px rgba(21,101,216,.32)}
+.qz-pane{display:none}
+.qz-pane.on{display:block;animation:fadeIn .3s}
+.lead-note{font-size:.92rem;color:var(--muted);margin-bottom:14px}
+.lead-note b{color:var(--navy)}
+
+/* ===================== DISC 测评 ===================== */
+.disc-rules{list-style:none;display:grid;gap:8px;margin:14px 0 20px}
+.disc-rules li{background:#f4f8fd;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;padding:9px 14px;font-size:.92rem}
+.disc-side{position:sticky;top:78px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+.disc-side .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.disc-side .cnt{font-size:.88rem;color:var(--muted)}
+.disc-side .cnt b{color:var(--blue);font-size:1.1rem}
+.disc-q{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 18px 10px;margin-bottom:12px;transition:.2s}
+.disc-q.done{border-color:rgba(0,184,212,.55);box-shadow:0 4px 16px rgba(0,184,212,.14)}
+.disc-qt{display:flex;gap:10px;align-items:baseline;font-weight:800;color:var(--navy);font-size:.98rem;margin-bottom:6px}
+.disc-qt .n{color:var(--cyan);font-weight:900;flex:none}
+.disc-qt .st{margin-left:auto;font-size:.75rem;font-weight:700;color:var(--muted);flex:none}
+.disc-qt .st.ok{color:var(--good)}
+.disc-hd,.disc-row{display:grid;grid-template-columns:1fr 56px 56px;gap:8px;align-items:center}
+.disc-hd{font-size:.72rem;color:var(--muted);font-weight:700;padding:2px 0 4px;border-bottom:1px solid var(--line)}
+.disc-hd span:not(.l){text-align:center}
+.disc-hd .l{padding-left:2px}
+.disc-row{border-bottom:1px dashed var(--line);padding:7px 0}
+.disc-row:last-child{border-bottom:none}
+.disc-row .txt{font-size:.92rem;color:var(--ink);line-height:1.5}
+.pick{width:30px;height:30px;border-radius:50%;border:2px solid #cddbe9;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:#a3b6c9;margin:0 auto;transition:.15s;padding:0}
+.pick:hover{border-color:var(--cyan);color:var(--cyan)}
+.pick.on-most{background:linear-gradient(135deg,var(--cyan2),var(--cyan));border-color:transparent;color:#04203a;box-shadow:0 3px 10px rgba(0,184,212,.4)}
+.pick.on-least{background:#dfe8f3;border-color:#b6c8dc;color:var(--navy)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 62px;gap:12px;align-items:center;margin-bottom:12px;font-size:.9rem}
+.bar-row .lb{font-weight:800;color:var(--navy)}
+.bar-tr{display:block;height:16px;background:#e6eef7;border-radius:99px;overflow:hidden}
+.bar-fl{display:block;height:100%;border-radius:99px;transition:width .7s ease}
+.bar-row .vl{font-weight:900;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.res-hero{background:linear-gradient(135deg,var(--navy),#0d4d8f);color:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow-lg)}
+.res-hero .kick{font-size:.82rem;letter-spacing:2px;color:#7fd8ea;font-weight:700}
+.res-hero h3{font-size:1.7rem;font-weight:900;margin:6px 0 4px}
+.res-hero .sub{color:#c6d8f0;font-size:.98rem}
+.res-hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.res-hero .tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:3px 13px;font-size:.8rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.kv .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.kv .box h5{font-size:1rem;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.kv .box ul{list-style:none;display:grid;gap:8px;font-size:.9rem}
+.kv .box li{padding-left:16px;position:relative;line-height:1.65}
+.kv .box li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.exp-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.exp-bar .tipx{font-size:.8rem;color:var(--muted);margin-left:auto}
+.btn-exp{border:none;border-radius:11px;padding:11px 20px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.btn-exp:hover{transform:translateY(-2px)}
+.btn-pdf{background:linear-gradient(135deg,#e2504c,#c73b46);color:#fff;box-shadow:0 6px 18px rgba(226,80,76,.3)}
+.btn-img{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04203a;box-shadow:0 6px 18px rgba(0,184,212,.3)}
+
+/* ===================== 生涯彩虹图 ===================== */
+.rb-bar{display:grid;grid-template-columns:1.4fr 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+@media(max-width:820px){.rb-bar{grid-template-columns:1fr}}
+.rb-bar .fld{display:grid;gap:6px}
+.rb-bar .fld label{font-size:.85rem;font-weight:800;color:var(--navy)}
+.rb-bar .fld .hint{font-size:.76rem;color:var(--muted);font-weight:400}
+.rb-bar input[type=range]{width:100%;accent-color:var(--cyan)}
+.rb-segbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rb-segbtns button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:700;color:var(--muted);transition:.2s}
+.rb-segbtns button.on{background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;border-color:transparent}
+.rb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.chipbtn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font-size:.88rem;font-weight:700;color:var(--navy);transition:.2s}
+.chipbtn:hover{border-color:var(--cyan);background:#f2fbfd}
+.chipbtn.primary{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04203a;border-color:transparent;font-weight:800;box-shadow:0 5px 16px rgba(0,184,212,.3)}
+.chipbtn.danger{color:var(--bad);border-color:#f2c9c8}
+.rb-chart{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px;margin-bottom:16px}
+.rb-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.rb-scale{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:var(--muted);margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.rb-scale i{display:inline-block;width:26px;height:0;border-top:3px solid var(--navy);vertical-align:middle;margin-right:6px}
+.rb-scale i.dash{border-top-style:dashed;border-top-color:var(--warn)}
+.rb-scale .lvdemo{display:inline-flex;align-items:center;gap:3px;margin-right:6px;vertical-align:middle}
+.rb-scale .lvdemo b{display:inline-block;background:var(--cyan);border-radius:2px}
+.rb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:16px}
+.rb-role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.rb-rh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.rb-dot{width:18px;height:18px;border-radius:6px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset}
+.rb-name{flex:1;min-width:70px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.9rem;font-weight:800;color:var(--navy)}
+.rb-name:focus{outline:none;border-color:var(--cyan)}
+input[type=color].rb-color{width:34px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px;cursor:pointer}
+.rb-vt{display:flex;gap:6px;margin-bottom:8px}
+.rb-vt button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px;font-size:.8rem;font-weight:800;color:var(--muted)}
+.rb-vt button.on{background:#eafaf5;border-color:var(--good);color:#0a7a4b}
+.rb-vt button.on.i{background:#fff6e8;border-color:var(--warn);color:#8a5c07}
+.rb-seg{display:grid;grid-template-columns:1fr 1fr 1.6fr 26px;gap:6px;align-items:center;margin-bottom:6px;background:#f4f8fd;border-radius:9px;padding:6px 8px}
+.rb-seg input[type=number]{width:100%;border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:.84rem}
+.rb-seg input[type=number]:focus{outline:none;border-color:var(--cyan)}
+.rb-seg .lv{display:flex;align-items:center;gap:6px}
+.rb-seg input[type=range]{flex:1;min-width:46px;accent-color:var(--cyan)}
+.rb-seg .lvb{font-size:.76rem;font-weight:800;color:var(--blue);min-width:34px;text-align:right}
+.rb-seg .x{border:none;background:#e2ebf5;color:var(--navy);border-radius:7px;width:26px;height:26px;font-weight:800;line-height:1}
+.rb-seg .x:hover{background:var(--bad);color:#fff}
+.rb-empty{font-size:.82rem;color:var(--muted);background:#f4f8fd;border-radius:9px;padding:8px 10px;margin-bottom:8px}
+.rb-mini{border:1px dashed #b9cbe0;background:#fff;border-radius:8px;padding:5px 12px;font-size:.8rem;font-weight:700;color:var(--muted);width:100%}
+.rb-mini:hover{border-color:var(--cyan);color:var(--navy);border-style:solid}
+.rb-score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rb-score .ring{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:conic-gradient(var(--cyan) calc(var(--p)*1%),#e2ebf5 0)}
+.rb-score .ring i{width:88px;height:88px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;line-height:1.2}
+.rb-score .ring b{font-size:1.6rem;font-weight:900;color:var(--blue)}
+.rb-score .ring small{font-size:.7rem;color:var(--muted)}
+.rb-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.rb-stage .s{background:#f4f8fd;border-radius:11px;padding:11px 12px;text-align:center}
+.rb-stage .s b{display:block;font-size:1.2rem;font-weight:900;color:var(--navy)}
+.rb-stage .s span{font-size:.76rem;color:var(--muted)}
+.rb-stage .s.cur{background:linear-gradient(135deg,rgba(0,184,212,.16),rgba(21,101,216,.14));border:1.5px solid var(--cyan)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="badge">SYB</span>智慧创业培训</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-view="home" class="active">首页</a>
+      <a href="#course" data-view="course">十步课程</a>
+      <a href="#quiz" data-view="quiz">快速自测</a>
+      <a href="#swot" data-view="swot">SWOT 分析</a>
+      <a href="#suit" data-view="suit">创业适合度测评</a>
+      <a href="#tools" data-view="tools">创业工具箱</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== 首页 ===================== -->
+<section class="view on" id="view-home">
+  <div class="wrap">
+    <div class="hero">
+      <h1>创办你的企业 <span>SYB</span> 十步互动课堂</h1>
+      <p>SYB（Start Your Business）由联合国国际劳工组织开发，专为有愿望创办中小企业的朋友量身定制。通过「十天十步」的系统学习，掌握从自我评估到开办企业的完整创业知识与技能。</p>
+      <div class="hero-tags">
+        <span>📚 十步课程知识卡</span><span>✅ 章节自测题库</span><span>🧭 SWOT 互动分析</span><span>📊 创业适合度测评</span><span>🧮 启动资金/定价/盈亏计算器</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#course" data-view="course">开始十步学习 →</a>
+        <a class="btn btn-ghost" href="#suit" data-view="suit">先测测我适合创业吗</a>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><b>10</b><span>步创业路径</span></div>
+      <div class="stat"><b>236</b><span>页课件精华提炼</span></div>
+      <div class="stat"><b>35</b><span>道章节自测题</span></div>
+      <div class="stat"><b>24</b><span>项适合度测评</span></div>
+      <div class="stat"><b>5</b><span>个互动工具</span></div>
+    </div>
+
+    <div class="sec-title"><h2>十天十步 · 课程地图</h2><small>点击任意一步开始学习</small></div>
+    <div class="step-map" id="stepMap"></div>
+
+    <div class="sec-title"><h2>课程目标</h2><small>学完你能得到什么</small></div>
+    <div class="grid g3">
+      <div class="card"><h3 style="color:var(--navy);margin-bottom:8px">🎯 系统知识与技能</h3><p style="font-size:.93rem;color:var(--muted)">掌握创办企业的系统知识，培养创业素质，提高企业开办率。</p></div>
+      <div class="card"><h3 style="color:var(--navy);margin-bottom:8px">🧠 理性创业</h3><p style="font-size:.93rem;color:var(--muted)">用所学知识解决实际问题，制定周密创业计划，增加创业成活率。</p></div>
+      <div class="card"><h3 style="color:var(--navy);margin-bottom:8px">💰 理性使用资金</h3><p style="font-size:.93rem;color:var(--muted)">提高赢利与还款能力，增强信用度，降低担保风险。</p></div>
+    </div>
+
+    <div class="sec-title"><h2>培训后的支持服务</h2><small>结课不是结束</small></div>
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <span class="pill">政府小额担保贷款</span>
+      <span class="pill">企业诊室 · 一对一咨询</span>
+      <span class="pill">改善企业小组</span>
+      <span class="pill">学员联谊会</span>
+      <span class="pill">创业协会</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 十步课程 ===================== -->
+<section class="view" id="view-course">
+  <div class="wrap">
+    <div class="sec-title"><h2>十步课程</h2><small>循序渐进 · 每步含知识点、案例与思考</small></div>
+    <div class="course-layout">
+      <div class="step-nav" id="stepNav"></div>
+      <div class="lesson" id="lessonBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 快速自测 ===================== -->
+<section class="view" id="view-quiz">
+  <div class="wrap">
+    <div class="quiz-shell" style="max-width:1000px">
+      <div class="sec-title"><h2>快速自测</h2><small>知识检验 · DISC 性格测评 · 生涯彩虹图</small></div>
+
+      <div class="qz-tabs" id="qzTabs">
+        <button class="on" data-qz="know">📚 知识自测</button>
+        <button data-qz="disc">🧭 DISC 性格测评</button>
+        <button data-qz="rainbow">🌈 生涯彩虹图</button>
+      </div>
+
+      <!-- ---------- 子页 1：知识自测 ---------- -->
+      <div class="qz-pane on" id="qz-know">
+        <div id="quizSetup" class="card" style="padding:26px">
+          <h3 style="color:var(--navy);margin-bottom:12px">选择测验范围</h3>
+          <div class="quiz-meta">
+            <select id="quizScope" style="flex:1;min-width:200px">
+              <option value="all">全部十步 · 35 题</option>
+            </select>
+            <button class="calc-btn" onclick="startQuiz()">开始测验</button>
+          </div>
+        </div>
+        <div id="quizPlay" style="display:none">
+          <div class="quiz-meta">
+            <span style="color:var(--muted);font-size:.92rem" id="quizPos"></span>
+            <span style="color:var(--muted);font-size:.92rem">得分：<b id="quizScore" style="color:var(--blue)">0</b></span>
+          </div>
+          <div class="progress"><i id="quizBar"></i></div>
+          <div class="q-card" id="qCard"></div>
+          <div class="quiz-actions">
+            <button class="prev-btn" id="qPrev" onclick="prevQ()">上一题</button>
+            <button class="next-btn" id="qNext" onclick="nextQ()">下一题</button>
+          </div>
+        </div>
+        <div id="quizResult" style="display:none"></div>
+      </div>
+
+      <!-- ---------- 子页 2：DISC 24 题测评 ---------- -->
+      <div class="qz-pane" id="qz-disc">
+        <div id="discIntro" class="card" style="padding:26px">
+          <h3 style="color:var(--navy);margin-bottom:10px">DISC 行为风格测评 · 24 题版</h3>
+          <p class="lead-note">DISC 由美国心理学家威廉·马斯顿提出，把人的外在行为风格分成 <b>D 支配</b>、<b>I 影响</b>、<b>S 稳健</b>、<b>C 谨慎</b> 四种类型。它测的不是「好坏」也不是能力，而是<b>你惯用的做事与沟通方式</b>——创业十步里的人员组织（第四步）、法律形态选择（第五步）和合伙人搭配，都要用到它。</p>
+          <ul class="disc-rules">
+            <li>共 <b>24 题</b>，每题 4 个描述，请分别点选一个 <b>「最」</b>（最像自己）和一个 <b>「非」</b>（最不像自己）。</li>
+            <li>凭第一反应作答，不要思考「哪种更好」；两栏都选完，报告才准确。</li>
+            <li>约需 5-8 分钟。完成后自动生成风格报告，可下载 <b>PDF</b> 与 <b>图片</b>。</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <button class="calc-btn" onclick="startDisc()">开始 24 题测评</button>
+            <span style="font-size:.84rem;color:var(--muted)">答题进度会自动保存在本机，刷新不丢</span>
+          </div>
+        </div>
+
+        <div id="discPlay" style="display:none">
+          <div class="disc-side">
+            <div class="row">
+              <span class="cnt">已完成 <b id="discDone">0</b> / 24 题（每题需选满两栏）</span>
+              <div class="progress" style="flex:1;min-width:160px;margin:0"><i id="discBar"></i></div>
+              <button class="chipbtn" onclick="resetDisc()">清空重答</button>
+              <button class="chipbtn primary" onclick="finishDisc()">生成报告</button>
+            </div>
+          </div>
+          <div id="discList"></div>
+          <div class="quiz-actions" style="margin-top:16px">
+            <button class="prev-btn" onclick="document.getElementById('discIntro').style.display='block';document.getElementById('discPlay').style.display='none'">返回说明</button>
+            <button class="next-btn" onclick="finishDisc()">生成我的 DISC 报告 →</button>
+          </div>
+        </div>
+
+        <div id="discResult" style="display:none"></div>
+      </div>
+
+      <!-- ---------- 子页 3：生涯彩虹图 ---------- -->
+      <div class="qz-pane" id="qz-rainbow">
+        <p class="lead-note" style="margin-bottom:12px">
+          <b>生涯彩虹图</b>由美国职业生涯大师舒伯（Donald Super）提出：横着看是一生的年龄，竖着看是扮演的角色，<b>弧带越粗＝那段时间在该角色上投入越多</b>。画出它，就能一眼看清你的角色是否失衡、哪一段人生空了、哪个角色被你亏待了。
+        </p>
+
+        <div class="rb-bar">
+          <div class="fld">
+            <label>当前年龄：<b id="rbAgeVal" style="color:var(--blue)">28</b> 岁 <span class="hint">（图中虚线＝你此刻站在哪儿）</span></label>
+            <input type="range" id="rbAge" min="0" max="80" step="1" value="28" oninput="rbSetAge(this.value)">
+          </div>
+          <div class="fld">
+            <label>显示内容</label>
+            <div class="rb-segbtns" id="rbMode">
+              <button data-m="both" class="on">实际＋理想</button>
+              <button data-m="a">仅实际</button>
+              <button data-m="i">仅理想</button>
+            </div>
+          </div>
+          <div class="rb-acts">
+            <button class="chipbtn" onclick="rbSave(true)">💾 保存</button>
+            <button class="chipbtn danger" onclick="rbReset()">恢复示例</button>
+          </div>
+        </div>
+
+        <div class="rb-chart">
+          <div id="rbSvg"></div>
+          <div class="rb-scale">
+            <span><i></i>实线＝已经投入的（实际版）</span>
+            <span><i class="dash"></i>虚线＝希望投入的（理想版）</span>
+            <span>弧带粗细＝投入度
+              <b class="lvdemo"><b style="height:3px"></b><b style="height:6px"></b><b style="height:10px"></b><b style="height:14px"></b><b style="height:18px"></b></b>
+              0 → 5
+            </span>
+          </div>
+        </div>
+
+        <div class="rb-grid" id="rbRoles"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <button class="chipbtn" onclick="rbAddRole()">＋ 添加角色</button>
+          <button class="calc-btn" style="padding:12px 26px;font-size:.98rem" onclick="rbFinish()">生成我的生涯彩虹结论</button>
+          <span style="font-size:.82rem;color:var(--muted)">默认六角色：子女 · 学生 · 休闲者 · 公民 · 工作者 · 持家者</span>
+        </div>
+
+        <div id="rbResult" style="display:none"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SWOT ===================== -->
+<section class="view" id="view-swot">
+  <div class="wrap">
+    <div class="sec-title"><h2>SWOT 互动分析</h2><small>检验你的企业构思 · 每行一条，多条换行填写</small></div>
+    <div class="swot-grid">
+      <div class="swot-cell s"><h4>S · 优势 Strengths</h4><small>比竞争者强的内部条件：产品、位置、技术、成本…</small><textarea id="swS" placeholder="例：位置在新建小区门口&#10;产品有独家配方&#10;业主能吃苦"></textarea></div>
+      <div class="swot-cell w"><h4>W · 弱点 Weaknesses</h4><small>较对手处于劣势的方面：成本高、无广告费、缺经验…</small><textarea id="swW" placeholder="例：成本高售价贵&#10;无力支付广告费&#10;缺乏管理知识"></textarea></div>
+      <div class="swot-cell o"><h4>O · 机会 Opportunities</h4><small>外部有利时机：市场份额上升、对手失势、新原料…</small><textarea id="swO" placeholder="例：附近新建小区顾客增加&#10;竞争对手撤出"></textarea></div>
+      <div class="swot-cell t"><h4>T · 威胁 Threats</h4><small>外部可能的种种不利：原料涨价、新对手涌现…</small><textarea id="swT" placeholder="例：原材料紧缺成本上涨&#10;有强大竞争对手"></textarea></div>
+    </div>
+    <div style="text-align:center;margin-top:20px"><button class="calc-btn" onclick="runSwot()">生成战略分析</button></div>
+    <div id="swotResult"></div>
+    <div class="card" style="margin-top:22px">
+      <h4 style="color:var(--navy);margin-bottom:10px">💡 SWOT 是什么？</h4>
+      <p style="font-size:.93rem;color:var(--muted)">SWOT 是<b>优势（S）、弱点（W）、机会（O）、威胁（T）</b>四个英文单词首字母。它是一个通用的构思检验工具，也可以用于人生、事业、就业等方面的分析。S/W 看内部（知己），O/T 看环境（知彼）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 适合度测评 ===================== -->
+<section class="view" id="view-suit">
+  <div class="wrap">
+    <div class="sec-title"><h2>创业适合度测评</h2><small>24 道题 · 源自课件经典测评 · 请诚实作答，这是对自己和家人负责</small></div>
+    <div id="suitList"></div>
+    <div style="text-align:center;margin:22px 0">
+      <span id="suitCount" style="color:var(--muted);font-size:.95rem;margin-right:16px">已答 0 / 24</span>
+      <button class="calc-btn" onclick="calcSuit()">查看测评结果</button>
+    </div>
+    <div id="suitResult"></div>
+  </div>
+</section>
+
+<!-- ===================== 工具箱 ===================== -->
+<section class="view" id="view-tools">
+  <div class="wrap">
+    <div class="sec-title"><h2>创业工具箱</h2><small>把第七、八步的公式变成随手的计算器</small></div>
+    <div class="tool-tabs">
+      <button class="on" data-tool="cap" onclick="switchTool('cap',this)">💰 启动资金计算器</button>
+      <button data-tool="dep" onclick="switchTool('dep',this)">📉 折旧计算器</button>
+      <button data-tool="be" onclick="switchTool('be',this)">⚖️ 盈亏平衡计算器</button>
+    </div>
+
+    <div class="tool-panel on" id="tool-cap">
+      <div class="card">
+        <h3 style="color:var(--navy);margin-bottom:6px">启动资金预测（第七步）</h3>
+        <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px">启动资金 = 固定资产投资 + 流动资金。流动资金建议<b>至少准备 3 个月</b>的日常开支，并留出保底款。</p>
+        <div class="grid g2">
+          <div>
+            <h4 style="color:var(--blue);margin-bottom:12px">🏗️ 固定资产投资（价值高、使用期长）</h4>
+            <div class="field"><label>企业用地/场地/装修 <span class="hint">元</span></label><input type="number" id="c_land" value="30000"></div>
+            <div class="field"><label>设备与机器 <span class="hint">元</span></label><input type="number" id="c_equip" value="20000"></div>
+            <div class="field"><label>办公家具与车辆 <span class="hint">元</span></label><input type="number" id="c_furn" value="8000"></div>
+          </div>
+          <div>
+            <h4 style="color:#e2504c;margin-bottom:12px">🔁 月度流动开支（×3 个月）</h4>
+            <div class="field"><label>月租金 <span class="hint">元/月</span></label><input type="number" id="c_rent" value="2000"></div>
+            <div class="field"><label>月工资 <span class="hint">元/月</span></label><input type="number" id="c_wage" value="4000"></div>
+            <div class="field"><label>月原材料/进货 <span class="hint">元/月</span></label><input type="number" id="c_mat" value="5000"></div>
+            <div class="field"><label>月水电/促销/其他 <span class="hint">元/月</span></label><input type="number" id="c_misc" value="1500"></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <button class="calc-btn" onclick="calcCap()">计算启动资金</button>
+          <span style="font-size:.85rem;color:var(--muted)">新办企业至少运转 3 个月才能支付业主自己的生活费，投资额中要留出保底款。</span>
+        </div>
+        <div id="capResult"></div>
+      </div>
+    </div>
+
+    <div class="tool-panel" id="tool-dep">
+      <div class="card">
+        <h3 style="color:var(--navy);margin-bottom:6px">固定资产折旧计算（第八步）</h3>
+        <div class="formula">年折旧额 =（原始价值 + 清理费用 − 残余价值）÷ 使用年限<br>年折旧率 = 年折旧额 ÷ 原始价值 × 100%　（折旧是一种特殊的<b>非现金成本</b>）</div>
+        <div class="formula" style="background:#fffbf2;color:#9a6b0a;border-color:#f3ddb0">参考折旧率：工具设备 20% ｜ 机动车辆 10% ｜ 办公家具 20% ｜ 店铺 5% ｜ 工厂建筑 20% ｜ 土地不折旧</div>
+        <div class="grid g2">
+          <div class="field"><label>固定资产原始价值 <span class="hint">元</span></label><input type="number" id="d_orig" value="100000"></div>
+          <div class="field"><label>清理费用 <span class="hint">元</span></label><input type="number" id="d_clean" value="1000"></div>
+          <div class="field"><label>残余价值 <span class="hint">元</span></label><input type="number" id="d_salv" value="5000"></div>
+          <div class="field"><label>使用年限 <span class="hint">年</span></label><input type="number" id="d_life" value="5"></div>
+        </div>
+        <button class="calc-btn" onclick="calcDep()">计算折旧</button>
+        <div id="depResult"></div>
+      </div>
+    </div>
+
+    <div class="tool-panel" id="tool-be">
+      <div class="card">
+        <h3 style="color:var(--navy);margin-bottom:6px">盈亏平衡点计算（第八步 · 利润计划）</h3>
+        <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px">利润 = 销售收入 − 经营成本。摸清成本才知道定价是否盈利：固定成本不随产销变化（房租、折旧），可变成本随产销变化（原料、计件工资）。</p>
+        <div class="formula">保本销量 = 固定成本 ÷（单价 − 单位可变成本）</div>
+        <div class="grid g3">
+          <div class="field"><label>月固定成本 <span class="hint">元/月</span></label><input type="number" id="b_fix" value="6000"></div>
+          <div class="field"><label>产品单价 <span class="hint">元/件</span></label><input type="number" id="b_price" value="25" step="0.1"></div>
+          <div class="field"><label>单位可变成本 <span class="hint">元/件</span></label><input type="number" id="b_var" value="13" step="0.1"></div>
+        </div>
+        <button class="calc-btn" onclick="calcBE()">计算盈亏平衡点</button>
+        <div id="beResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>SYB 智慧创业培训</b> · 创办你的企业（Start Your Business）· 联合国国际劳工组织 SIYB 系列课程<br>
+  内容整理自《SYB 创业培训全课件》· 本页面仅用于教学演示
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 数据：十步课程 ============ */
+const STEPS = [
+{t:"评价你是否适合创业", q:"我能创业吗？", body:`
+<div class="kblock"><h4>什么是企业</h4>
+<ul><li>企业是以<b>盈利为目的</b>、从事商品生产和交换活动的<b>社会经济组织</b>。三个要点：①以营利为目的；②从事商品生产经营或服务；③社会经济组织。</li>
+<li><b>经营循环</b>：企业从供应商（市场）进货，向顾客（市场）销售，中间流淌着<b>商品流</b>与<b>现金流</b>。</li>
+<li><b>赢利模式＝低进高出</b>：资金流入＞流出→盈利；流入＜流出→亏损；相等→不亏不盈。创业首先要有亏钱的心理准备！</li></ul></div>
+<div class="kblock"><h4>创办企业的挑战</h4>
+<ul><li><b>好处</b>：不听命于他人、更好掌握自己的命运、赢得尊重威望和利润、感受创造及贡献的乐趣、做自己喜欢的事。</li>
+<li><b>烦恼</b>：承担经济风险、长时间操劳、失去个人情趣、精神压力大、失去稳定工资、无暇与家人团聚。</li>
+<li><b>常见失败原因</b>：管理不善、受骗用人不当、营销滞后、现金控制不当、赊销、费用过高、库存超量、地段差、盲目投资、打价格战、缺乏依法经营观念、无计划不会预测启动资金。</li>
+<li>小老板失败的共同原因：<b>缺乏计划能力</b>——所以创业需要学习培训！</li></ul></div>
+<div class="kblock cols2"><h4>企业创办者应具备的特征</h4>
+<ul><li><b>素质</b>：承诺（态度决定一切）、动机（刻骨铭心的理由）、诚实（信誉口碑）、健康、冒险精神。</li>
+<li><b>能力</b>：果断决策、技术能力（钱永远是给内行人赚的）、企业管理技能（同行不同利）、相关行业知识。</li>
+<li><b>物质条件</b>：家庭支持（夫妻一条心黄土变成金）、可投入的资金。</li>
+<li><b>最关键的三大特质：眼光、胆略、耐力</b>。</li></ul>
+<div class="tip-box">💡 <b>温州人的"四千"精神</b>：历尽千辛万苦、说尽千言万语、走遍千山万水、想尽千方百计。"与其坐等，不如从不屑一顾的小事做起。"</div></div>
+<div class="kblock cols2"><h4>估算你的创业资金</h4>
+<ul><li><b>哈佛教条</b>：花钱要区分"投资"行为与"消费"行为——消费上节俭，投资上舍得。</li>
+<li><b>融资渠道</b>：自筹资金（可靠但慢）、亲友借款、合伙出资、供货商赊购（需好信誉）、银行贷款（条件严格）。</li>
+<li><b>银行贷款条件</b>：需要抵押物、抵押物高于贷款数额且有现金价值、生活用房一般不抵押。</li>
+<li>银行青睐的创业者：项目可行、自有资金过半、有经营管理能力、还款有保障。</li>
+<li><b>注意</b>：新办企业至少运转 3 个月才能支付生活费；投资额中要留出保底款。</li></ul></div>
+<div class="kblock"><h4>案例课堂</h4>
+<div class="case-box"><h5>🐔 案例：李明的鸡场为什么会倒闭？</h5><p>直接原因：现金流量出现负值，无力支付到期应付账款。根本原因：开业前没有正确预算启动资金，讲排场、非理性投资过多，挤占了有限资金。</p>
+<button class="reveal" onclick="revealAns(this)">💡 启示与对策</button><div class="answer">启示：再好的生意在不懂经营的人手里也会失败。如果你是李明：①先打工调研或参加创业培训；②仔细预测启动资金做好预算；③制订周密创业计划；④从小做起积累经验和资金。</div></div>
+<div class="case-box" style="margin-top:12px"><h5>👩 案例：白雪和小兰，谁能当业主？</h5><p>白雪有动机、能担责，但消极思维、缺乏冒险精神、行动力差；小兰积极思维、动机明确、沟通力强、决策果断。</p>
+<button class="reveal" onclick="revealAns(this)">💡 谁更合适？</button><div class="answer">小兰更有可能成为好的企业创办者——激情和行动力是成功创业最首要的品质；她知道创业先得有计划。⚠️ 小兰也需补上"风险防范意识"这一课。</div></div>
+<div class="case-box" style="margin-top:12px"><h5>🍜 案例：不成功的业主王大海错在哪？</h5><p>他既是投资人又是经理却不务正业，漠视顾客、员工、供应商，不具备餐饮行业知识经验，缺乏敬业精神——仅靠手里的钱很难创业成功。</p></div></div>
+<div class="tip-box">📌 <b>第一步小结</b>：创办企业要有强烈愿望、承担责任与风险的精神准备、良好的健康状态和可投入资金，选择适合自己的项目并努力学习相关知识和技能。</div>`},
+
+{t:"建立一个好的企业构思", q:"办个什么企业呢？", body:`
+<div class="kblock cols2"><h4>企业的四种经营类型</h4>
+<ul><li><b>贸易企业</b>：从事商品的买卖活动（便民超市）。</li>
+<li><b>服务企业</b>：提供服务或劳务（送纯净水、幼儿园、快餐店、洗衣店）。</li>
+<li><b>制造企业</b>：生产实物产品（皮鞋厂）。</li>
+<li><b>农林牧渔企业</b>：利用土地或水域进行生产（花卉养殖、食用仙人掌）。</li></ul></div>
+<div class="kblock"><h4>各类微小企业的成功要素</h4>
+<ul><li><b>贸易</b>：地段外观好、销售方法好、商品面宽、价格合理、库存可靠、尊重顾客。</li>
+<li><b>服务</b>：服务及时、质量好、地点合适、顾客满意、收费合理、售后可靠。</li>
+<li><b>制造</b>：生产组织有效、布局合理、原料供应有效、效率高、质量好、浪费少。</li>
+<li><b>农业</b>：有效利用土地水源、出售新鲜产品、降低种养成本、保护资源。</li></ul>
+<div class="tip-box">💡 <b>小企业创办原则：志向要大、计算要精、规模要小、起步要稳</b>。可兼职、租赁设备、用钟点工、无店铺经营——只有低成本开始，才能把风险降到最低！</div></div>
+<div class="kblock"><h4>如何挖掘好的企业构思</h4>
+<ul><li>企业构思 = 可以用语言精确描述的、创办企业的基本计划。</li>
+<li><b>两条思路</b>：从生产专长出发（自身能力）+ 从顾客需要出发（市场机会）。机会造就问题，问题造就机会。</li>
+<li>好构思四问：销售<b>什么</b>产品/服务？向<b>谁</b>销售？<b>怎样</b>销售？满足顾客<b>哪些</b>需要？</li>
+<li>寻找途径：<b>寻找</b>（市场考察、报刊、网络）→ <b>挖掘</b>（发现未知需求，创造引导消费）→ <b>整合</b>（有创意地组合生意）。</li>
+<li>市场考察法：巡街法、异地领悟法、人际关系法。"处处留心皆商机"，问题就是商机！</li></ul>
+<div class="case-box"><h5>🌶️ 案例：老干妈陶华碧的机会发现</h5><p>1989 年开"实惠餐厅"卖凉粉冷面，特制麻辣酱做调料。顾客听说没有麻辣酱转身就走——她敏锐看准麻辣酱的潜力，潜心试制。1997 年老干妈公司挂牌，白手起家创出资产 13 亿元的大企业。<b>在原有产业链上延伸，就是结构性头脑风暴法</b>（如围绕"鱼"：养鱼苗、造船、鱼罐头、批发零售、鱼馆、钓鱼场……）。</p></div></div>
+<div class="kblock cols2"><h4>选项目四原则与防陷阱</h4>
+<ul><li><b>选项目四原则</b>：不熟不做、不精不做、违法不做、不爱不做。</li>
+<li><b>核心竞争力</b>：反复问自己——我做这个生意，到底比别人强到哪儿？（特色产品、黄金地段、祖传技艺、经营特色）</li>
+<li><b>谨防项目陷阱</b>：假回收（散件组装）、假价格（药材种植、蚂蚁养殖）、假技术（水变油、蜘蛛取毒）、假项目（养蟾取衣）。</li>
+<li><b>企业定位</b>：一流卖文化、二流卖项目、三流卖服务、四流卖产品、五流卖劳力。思路决定出路，定位决定地位。</li></ul>
+<div class="case-box"><h5>🛒 案例：刘芳的食品杂货店</h5><p>刘芳为什么会出问题？——跟风盲目开店，开店前没有调查研究市场需要和容量。</p>
+<button class="reveal" onclick="revealAns(this)">💡 她还能做什么？</button><div class="answer">通过调整商品和服务方式改善经营：加强广告宣传、送货上门、拆整为零、延长营业时间、适度降价等；如仍无起色，应立即停业转营新项目。</div></div></div>
+<div class="kblock"><h4>SWOT 检验构思（详见「SWOT 分析」工具）</h4>
+<ul><li><b>S 优势</b>：产品竞争力强、位置好、员工技术高、业主能吃苦（知己）。</li>
+<li><b>W 弱点</b>：成本高售价贵、无广告费、售后不足、缺乏管理知识（知己）。</li>
+<li><b>O 机会</b>：市场份额扩大、对手丧失竞争力、新廉价原料、新建小区顾客上升（知彼）。</li>
+<li><b>T 威胁</b>：原料紧缺成本上涨、新产品涌现顾客减少、强大竞争对手（知彼）。</li>
+<li>组合战略：S+O→<b>增长性战略（可行）</b>；W+O→扭转型战略（调整）；S+T→防御性战略；W+T→多种经营或放弃。</li></ul></div>
+<div class="tip-box">📌 <b>第二步小结</b>：好的企业构思是创业成功的开始，是避免风险和失败的第一道防线。努力重要，选择更加重要。临渊羡鱼，不如退而结网——先做 SWOT，再谈投入。</div>`},
+
+{t:"评估你的市场", q:"市场容纳我的企业吗？", body:`
+<div class="kblock"><h4>市场的基本概念</h4>
+<ul><li><b>市场</b>（狭义）：商品交换的场所；（广义）：供给与需求关系的总和。</li>
+<li><b>市场三要素</b>：人口、购买力、购买欲望。</li>
+<li><b>目标市场</b>：消费需求大体相近、能带来最佳经济效益的消费群体。</li>
+<li><b>市场细分</b>：依据需求、购买行为和习惯的明显差异，把市场划分为若干消费群体，从中选择适合自己的目标市场。</li></ul></div>
+<div class="kblock cols2"><h4>了解你的顾客</h4>
+<ul><li>顾客是企业的<b>根本</b>，也是企业的<b>活广告</b>——没有顾客，企业就会倒闭。</li>
+<li>收集信息：需求、消费能力、消费习惯、数量、性格爱好、特殊要求。</li>
+<li>方法：情况推测、利用行业渠道、抽样访问。</li></ul></div>
+<div class="kblock cols2"><h4>了解你的竞争对手</h4>
+<ul><li>目的：发挥优势、扬长避短、依靠实力、以变应变。</li>
+<li>了解内容：价格、质量、销售方式、服务特色、位置、设施、待遇、广告、优劣势。</li>
+<li>方法：通过对手的顾客/员工/供应商/亲朋了解；以顾客身份深入内部获得第一手资料。</li></ul></div>
+<div class="kblock"><h4>市场营销计划 · 4P 原理</h4>
+<ul><li><b>产品 Product</b>：完整产品三层——核心层（基本效用）、有形层（外观、品牌、包装）、附加层（维修、培训、付款条件、购物环境）。产品有市场生命周期：引入期→成长期→成熟期→衰退期。</li>
+<li><b>价格 Price</b>：不只是一个价格，而是一个体系（出厂价、经销价、零售价、折扣返利）。影响因素：成本、需求、竞争、中介、企业目标。</li>
+<li><b>地点 Place</b>：零售/服务业设在离顾客近的地方；制造业设在离原料供应商近的地方；兼顾低房租、分销与运输。</li>
+<li><b>促销 Promotion</b>：广告（大众化、可重复）、人员推销（灵活但最昂贵）、营业推广（赠品优惠券降价，频繁会降低身价）、公共关系（新闻报道可信度高）。</li></ul>
+<div class="tip-box">💡 <b>4:3:2:1 营销法则</b>：40% 顾客来自老客户介绍、30% 看门面而来、20% 靠广告、10% 其他。满意的顾客会告诉至少 12 个人；非常不满意的顾客会把抱怨告诉至少 20 个人——口碑就是生命线。</div></div>
+<div class="kblock"><h4>预测你的销售</h4>
+<ul><li>收入来自销售，没有好的销售就不可能有利润。</li>
+<li><b>五种基本方法</b>：经验法、对比法、实地测试法、预订单、市场抽样调查法。</li>
+<li>预测时<b>不要过分乐观，要保守一点，留有余地</b>，必须通过市场调查慎重预测。</li></ul>
+<div class="case-box"><h5>🏺 案例：黄亮和李燕抓住市场机会</h5><p>他们发现两个商机：朱砂泥工艺品受游客欢迎、城里人爱用乡土工艺品装饰住房办公室。五个措施：①以销定产避免积压；②纪念品与工艺品并举；③逐步扩大销售渠道；④做特色产品；⑤靠文化品味卖好价钱，不和低档产品打价格战。</p></div></div>
+<div class="tip-box">📌 <b>第三步小结</b>：了解顾客和竞争对手（市场调查）→ 围绕产品、价格、地点、促销制定营销计划 → 实事求是、切实可行地预测销售。</div>`},
+
+{t:"企业的人员组织", q:"谁来和我一起干？", body:`
+<div class="kblock"><h4>小企业的人员组成</h4>
+<ul><li><b>业主本人</b>：企业的灵魂与核心，大多数小企业业主就是经理。职责：开发创意制定计划、确保计划执行、组织调动员工实施。用制度管人、用他人时间倍增自己的时间，才是老板最该做的事。</li>
+<li><b>合伙人</b>：利益共享、风险共担。找合伙人应考虑：缺资金、缺技术、缺销售渠道、缺管理能力时才合伙。</li>
+<li><b>员工</b>：列出该做的工作→以岗定人→说明所需技能→以量定人→考虑工资支付。</li>
+<li><b>顾问</b>：不可能万事通，遇到问题可咨询会计师、银行信贷员、律师、咨询顾问、政府专家；必要时才聘用。</li></ul>
+<div class="tip-box">💡 <b>老板的四种类型</b>：工匠型、英雄型、干预型、策略家——你是哪一种？经营理念：经营好你自己→家庭→顾客→员工→人际关系。</div></div>
+<div class="kblock cols2"><h4>合伙经营的利与弊</h4>
+<ul><li><b>利</b>：资金增大、风险降低、分工合作、技术互补、增强信心、分担责任。</li>
+<li><b>弊</b>：利益分割影响收益、意见不一时延误决策、合伙人破产时债主有权取得合伙份额。</li>
+<li><b>慎重选伙伴 5 条</b>：了解人品；共事至少一年；踏实干事有责任心；顾大局不谋私利；性格、能力、财力互补。</li>
+<li><b>相处之道</b>：合理股权结构、公开透明、勤算账明算账、<b>必须签订书面合伙协议</b>、容其短赏其长。</li></ul></div>
+<div class="kblock"><h4>员工管理</h4>
+<ul><li>建立<b>岗位责任制</b>：制度比你会说话，用制度管人是管理的精髓。好处：明确岗位责任权利利益、提供绩效考评依据、调动积极性。</li>
+<li><b>员工跳槽五大原因</b>：只加担子不加票子、只给训斥不给面子、只管员工不管自己、只顾客户不顾员工、只讲奉献不讲回报。</li>
+<li><b>留人对策</b>：完善激励机制（名望、尊重、经济利益）、培养人、畅通情感沟通、建立共同愿景。"谁也不会给租来的汽车上蜡。"</li>
+<li><b>用人看什么</b>：经验、人品、能力、态度、学历……没有完美的个人，只有完美的团队。蒙牛原则：有德有才优先使用、有德无才培养使用、无德有才限制使用、无德无才坚决不用。</li></ul>
+<div class="case-box"><h5>🏢 案例：三家公司的管理启示</h5><p>打卡严管的公司 A（金正电子）9 年破产；不考勤自由布置的 B（微软）与"想几点来就几点来"的 C（Google）却成了巨头。</p>
+<button class="reveal" onclick="revealAns(this)">💡 启示是什么？</button><div class="answer">管理形式并不是最重要的。管理不是约束人，而是调动人的聪明才智为企业发展作贡献。（安踏丁志忠：让别人占 51% 的好处，自己留 49%，长此以往赢得认同、尊重与信任。）</div></div></div>
+<div class="kblock"><h4>员工的聘用</h4>
+<ul><li>根据岗位职责聘用；录用前对所有应聘者面试；掌握提问技巧；最后向<b>所有</b>参加应聘的人发通知（不管是否录用）。</li>
+<li><b>面试六问</b>：原来在哪工作做什么？为什么来本企业？希望什么职位？优点和弱点？业余爱好？喜欢与人合作吗、如何应对不友好态度？</li></ul>
+<div class="tip-box">📌 <b>第四步小结</b>：人员组成（合伙人、员工、顾问、你自己）影响企业成败。组织严谨、岗位明确、建立岗位责任制，企业管理就会容易得多。</div></div>`},
+
+{t:"选择你的企业法律形态", q:"注册成什么形式？", body:`
+<div class="kblock"><h4>微小企业最常见的四种法律形态</h4>
+<ul><li><b>个体工商户</b>：手续最简单、成本最低，业主承担无限责任。</li>
+<li><b>个人独资企业</b>：一个自然人投资，财产为投资人个人所有，承担无限责任。</li>
+<li><b>合伙企业</b>：两个以上合伙人，签订合伙协议，普通合伙人承担无限连带责任。</li>
+<li><b>有限责任公司</b>：股东以出资额为限承担有限责任，注册要求较高。</li></ul>
+<div class="tip-box">💡 中国民营企业还有股份有限公司、外资企业、中外合资/合作企业、乡镇企业、股份合作企业、农村承包经营户等形态，微小企业以前四种为主。</div></div>
+<div class="kblock cols2"><h4>不同法律形态的影响 & 选择因素</h4>
+<ul><li><b>七方面影响</b>：开办注册资金、手续难易、业主风险责任、贷款难易、找合伙人的可能性、决策程序、利润所得。</li>
+<li><b>五大考虑因素</b>：企业规模、行业类型和发展前景、业主/投资者数量、创业资金多少、创业者观念（个人决策 or 协商合作）。</li></ul></div>
+<div class="tip-box">📌 <b>第五步小结</b>：法律形态不同，企业的法律地位和投资人的风险责任也不同。各有利弊，应全面综合考虑。别人的意见只能参考——企业得你自己办，千万要有主见；采用他人建议的形态，一定要弄清原因。选择和注册时可寻求专业帮助。</div>`},
+
+{t:"企业的法律环境和责任", q:"当老板要守哪些法？", body:`
+<div class="kblock cols2"><h4>与新办企业相关的法律</h4>
+<ul><li><b>基本法律</b>：企业法、民法通则、合同法、劳动法。</li>
+<li><b>其他相关法律</b>：会计法、税收征收管理法、消费者权益保护法、反不正当竞争法、保险法、环境保护法。</li>
+<li>法律法规具有<b>权威性、强制性、公平性</b>，依法办事是公民和企业的责任。</li></ul></div>
+<div class="kblock"><h4>三项基本义务</h4>
+<ul><li><b>工商行政登记</b>：如同公民办"户口"，让企业获得合法身份（营业执照与经营许可证）。</li>
+<li><b>依法纳税</b>：所有企业都要依法报税、纳税。</li>
+<li><b>尊重职工权益</b>：
+  <br>· 劳动合同——统一文本、双方权利义务、工作职责、时间、报酬、休息、保险、福利、生效解除、违约；
+  <br>· 劳动保护——防工伤事故与职业病，危险品使用储存，改善音光气温条件；
+  <br>· 劳动报酬——不低于最低工资标准、按时以货币形式发放；
+  <br>· 社会保险——养老、医疗、伤残、失业、生育五项<b>强制性</b>保险，按时足额缴纳。</li></ul></div>
+<div class="kblock cols2"><h4>商业保险</h4>
+<ul><li><b>资产保险</b>：机器、库存、车辆、厂房的防盗险、水险、火险；商品运输险（特别是出口商品）。</li>
+<li><b>人身保险</b>：业主本人和员工的商业医疗保险、人身事故保险、人寿保险。</li></ul></div>
+<div class="tip-box">📌 <b>第六步小结</b>：作为业主你负有法律责任——纳税、遵守雇工法规、取得执照与许可、尊重消费者权益、保护环境。履行了法律责任，你的企业将更加成功。</div>`},
+
+{t:"预测你的启动资金", q:"开业需要投入多少钱？", body:`
+<div class="kblock"><h4>什么是启动资金</h4>
+<ul><li>开办企业必须购买的物资和必要开支的<b>总费用</b>：场地、办公家具、设备机器、原材料和商品库存、营业执照许可证、开业前广告促销、工资、电话水电费。</li></ul></div>
+<div class="kblock cols2"><h4>两种类型</h4>
+<ul><li><b>投资（固定资产）</b>：价值较高、使用寿命较长的物资。两类：企业用地和建筑；设备（机器、工具、车辆、办公家具等）。</li>
+<li><b>流动资金</b>：企业日常运转所需支出的资金。构成：原材料和成品储藏、工资、租金、保险、促销、其他费用。</li></ul>
+<div class="tip-box">⚠️ <b>关键数字：流动资金至少保证支付前 3 个月的全部费用</b>。不同的企业，启动资金和投资内容是不一样的——去「创业工具箱」用计算器试算你的启动资金吧。</div></div>
+<div class="tip-box">📌 <b>第七步小结</b>：启动资金 = 固定资产投资（价值高、使用期长）+ 流动资金（日常开支，至少备足 3 个月以上）。</div>`},
+
+{t:"制定你的利润计划", q:"企业能赚钱吗？", body:`
+<div class="kblock cols2"><h4>制定销售价格（两种方法）</h4>
+<ul><li><b>成本加价法</b>：弄清成本构成（含折旧）→ 计算单位产品成本 → 加上利润。关键：分清<b>固定成本</b>（不随产销变化）与<b>可变成本</b>（随产销变化）。</li>
+<li><b>竞争价格法</b>：参照竞争者价格，比较你的定价的市场竞争力。</li>
+<li>两种方法通常<b>结合使用</b>，根据市场实际通盘考虑。注意：竞争对手可能压价让你面临意外。</li></ul></div>
+<div class="kblock"><h4>折旧：一种特殊的非现金成本</h4>
+<ul><li><b>年折旧额 =（原始价值 + 清理费用 − 残余价值）÷ 使用年限</b></li>
+<li>课件例题：原值 10 万、清理费 1000、残值 5000、用 5 年 → 年折旧额 =（100000+1000−5000）÷5 = <b>19200 元</b>；年折旧率 = 19200÷100000 = 19.2%。</li>
+<li>参考折旧率：工具设备 20%、机动车辆 10%、办公家具 20%、店铺 5%、工厂建筑 20%、土地不折旧。</li></ul></div>
+<div class="kblock cols2"><h4>预测销售收入 & 销售成本计划</h4>
+<ul><li>四步：①列出所有产品/服务；②预测 12 个月销量（来自市场调查）；③制定价格；④月销售额 = 价格 × 月销量。</li>
+<li><b>销售收入 − 经营成本 = 利润</b>。只知收入不够，必须算清是否真有利润。</li>
+<li>销售与成本计划的作用：掌握收入与成本、了解税费、综合分析经营、确定盈亏平衡点、为决策提供依据。</li></ul></div>
+<div class="kblock"><h4>现金流量计划</h4>
+<ul><li>显示企业<b>每个月</b>预计的现金流入和流出；本月底现金 = 下月初现金。</li>
+<li>影响因素：赊销（影响现金回笼）、赊购（缓付现金）、非现金费用（折旧）。</li>
+<li>作用：知道缺不缺钱、缺多少、何时缺、缺多久→科学筹资决策；掌握偿债能力；准确确定启动资金；确定贷款数量与期限，减少资金成本。</li>
+<li>⚠️ 好的产品、技术、市场，都会因为现金流量不足而导致停滞甚至倒闭——现金流量计划是企业正常营运的基础！</li></ul>
+<div class="tip-box">📌 <b>第八步小结</b>：两种定价方法 + 收入预测 + 销售成本计划 + 现金流量计划 + 资金来源（亲友借款、供货商赊购、银行/金融机构贷款、申请企业贷款），构成完整的利润计划。</div></div>`},
+
+{t:"判断你的企业能否生存", q:"写份计划书再考察考察", body:`
+<div class="kblock"><h4>创业计划的六个主要部分</h4>
+<ul><li><b>概要</b>（1-2 页说清全貌）→ <b>企业构思</b> → <b>市场评估</b> → <b>企业组织</b> → <b>企业财务</b> → <b>附件</b>（资质、报表、合同等）。</li></ul></div>
+<div class="kblock cols2"><h4>创业决定 · 四个诚实的问题</h4>
+<ul><li>你有没有足够的时间和精力承担管理工作？</li>
+<li>你的企业是否能赚钱？</li>
+<li>你是否有足够的资金办企业？</li>
+<li>你有没有足够的责任心和能力？</li></ul></div>
+<div class="kblock"><h4>什么是可行的企业</h4>
+<ul><li>① 能<b>激发创业者</b>去创办它；② 能产生<b>足够利润</b>来支付创业者和员工的工资；③ 创业者能够<b>筹集到资金</b>。</li></ul></div>
+<div class="kblock"><h4>创办企业行动计划（九件事）</h4>
+<ul><li>① 选择合适的营业地点 → ② 筹集落实启动资金 → ③ 办理注册手续 → ④ 接通电和电话 → ⑤ 购买或租用设备机器 → ⑥ 购买存货 → ⑦ 招聘员工 → ⑧ 办保险 → ⑨ 宣传你的企业。行动计划要做得严谨，以免遗漏事项。</li></ul>
+<div class="tip-box">📌 <b>第九步小结</b>：创业计划是汇总创业者全部信息的重要文件。权衡计划提供的信息，最终决定是否行动；如果决定实施，就制定一份行动计划，让所有任务有条不紊按时完成——行的话，就全身心地去实践。</div></div>`},
+
+{t:"开办你的企业", q:"从想当老板到当好老板", body:`
+<div class="kblock"><h4>企业的日常管理活动</h4>
+<ul><li><b>监督管理员工</b>：建立团队意识、重视培训、业绩与效益挂钩、重视劳动保障、做员工的表率。</li>
+<li><b>采购存货/原材料</b>：慎重采购可降低成本提高利润；不要依赖一个进货商；分析价格、信誉、质量信息。</li>
+<li><b>控制生产</b>：生产什么？何处？何时？如何？多少数量？什么质量？追求连续性、比例性、均衡性、适应性。</li>
+<li><b>为客户服务</b>：交往、接待、谈判、礼仪、售后承诺。</li>
+<li><b>控制成本</b>：做好簿记（一符合税务要求，二及时了解经营状况）；回顾预算、分析现金流差异、修改预测和盈亏平衡点、分析管理费用与采购成本。</li>
+<li><b>制定价格</b>：先摸清成本再定价，否则无从知道盈利还是亏本。</li>
+<li><b>业务记录</b>：掌握业务变化规律、控制经营；小企业请不起全时会计，业主要有简单实用的记账方法。</li>
+<li><b>组织办公室工作</b>：信息中心与工作场所，有办公用品、带企业标志的文具、接待场所。</li>
+<li><b>关注竞争对手</b>：不进则退。市场、科技、对手、传播方式、观念都在变化——学习和创新是生存与发展的原动力。</li></ul></div>
+<div class="kblock cols2"><h4>不同企业的业务侧重</h4>
+<ul><li><b>零售商店</b>：销售、采购存货、记账、管好店员。</li>
+<li><b>服务行业</b>：招揽生意、完成任务、管好员工、采购材料。</li>
+<li><b>制造企业</b>：接定单、核实生产能力、安排生产、监控质量。</li></ul></div>
+<div class="kblock"><h4>开业三到六个月后的三种情况</h4>
+<ul><li>① 经营顺利、达预期目标、前景看好→考虑<b>加速发展</b>；</li>
+<li>② 生存没问题、希望改善→<b>逐步优化</b>；</li>
+<li>③ 业绩差、份额萎缩、前途堪忧→果断<b>应对危机</b>（调整产品、渠道、成本，必要时止损转型）。</li></ul></div>
+<div class="kblock"><h4>现代企业良好运行的五大原则</h4>
+<ul><li>一、<b>理财能力＞筹资能力</b>：利润最大化、回款是第一要务（设赊销警戒线）、按生命周期调整营销策略。</li>
+<li>二、<b>销售功能＞制造功能</b>：先开发市场再考虑产品。</li>
+<li>三、<b>无形资产＞有形资产</b>：声誉、形象、商标、营销网络胜过设备产品。</li>
+<li>四、<b>法制力量＞人治力量</b>。</li>
+<li>五、<b>人力资本＞实物资本</b>。</li></ul></div>
+<div class="tip-box">🎓 <b>十步回顾</b>：从"想当老板"到"要当老板"，学习之后认为自己"能当老板"，并一步步走向"当好老板"。祝大家成功！</div>`}
+];
+
+/* ============ 数据：题库 ============ */
+const QUIZ = [
+// 第一步
+{s:1,q:"企业的经营循环中，连接企业与供应商、顾客的两条流是？",o:["商品流与现金流","人流与物流","信息流与资金流","订单流与货流"],a:0,e:"企业从供应商（市场）进货、向顾客（市场）销售，中间流淌着商品流与现金流。"},
+{s:1,q:"企业赢利的基本模式是？",o:["薄利多销","低进高出","高投入高回报","快速扩张"],a:1,e:"资金流入＞流出为盈利，流入＜流出为亏损——赢利模式就是低进高出。"},
+{s:1,q:"李明鸡场倒闭的根本原因是？",o:["鸡蛋价格下跌","选址地段差","开业前没有正确预算启动资金，非理性投资过多","员工管理不善"],a:2,e:"直接原因是现金流量为负无力支付应付账款，根本原因是开业前未正确预算启动资金、讲排场挤占有限资金。"},
+{s:1,q:"白雪和小兰的案例中，成功创业最首要的品质是？",o:["资金充足","激情和行动力","学历高","有政府背景"],a:1,e:"小兰有强烈愿望、有把构思变为现实的行动力——激情和行动力是成功创业最首要的品质。"},
+// 第二步
+{s:2,q:"皮鞋厂属于哪类企业？",o:["贸易企业","服务企业","制造企业","农林牧渔企业"],a:2,e:"制造企业生产实物产品；贸易企业做买卖，服务企业提供劳务，农业企业利用土地水域生产。"},
+{s:2,q:"小企业的创办原则是？",o:["志向要大、计算要精、规模要小","规模要大、速度要快","起点要高、摊子要大","跟风热点、快速复制"],a:0,e:"志向大、计算精、规模小、起步稳——兼职、租设备、用钟点工、无店铺经营，低成本开始才能把风险降到最低。"},
+{s:2,q:"选项目的四不原则，不包括以下哪项？",o:["不熟不做","不精不做","违法不做","不懂不做"],a:3,e:"四原则是：不熟不做、不精不做、违法不做、不爱不做。"},
+{s:2,q:"SWOT 中的 O 代表？",o:["优势","弱点","机会","威胁"],a:2,e:"S优势、W弱点、O机会、T威胁；S/W看内部（知己），O/T看环境（知彼）。"},
+// 第三步
+{s:3,q:"市场的三大要素是？",o:["人口、购买力、购买欲望","产品、价格、渠道","供给、需求、平衡","人流、物流、资金流"],a:0,e:"市场由人口、购买力、购买欲望三大要素组成。"},
+{s:3,q:"市场营销 4P 不包括？",o:["产品 Product","价格 Price","人员 People","促销 Promotion"],a:2,e:"4P＝产品、价格、地点(Place)、促销。People 不属于 4P（4P 指向营销组合的四要素）。"},
+{s:3,q:"按 4:3:2:1 营销法则，40% 的顾客来自哪里？",o:["广告宣传","老客户介绍","营业门面","促销活动"],a:1,e:"40% 老客户介绍、30% 看门面、20% 广告、10% 其他——口碑与老客户是生命线。"},
+{s:3,q:"预测销售收入时，正确的态度是？",o:["越乐观越好","保守一点，留有余地","按最大产能估算","照抄竞争对手"],a:1,e:"收入来自销售，预测时不要过分乐观，要保守留余地，必须通过市场调查慎重预测。"},
+// 第四步
+{s:4,q:"小企业的人员组成一般包括？",o:["业主、合伙人、员工、顾问","老板、经理、主管、职员","投资人、董事长、监事、会计","股东、董事、高管、顾问"],a:0,e:"微小企业人员组成：业主本人（灵魂与核心）、合伙人、员工、必要时聘顾问。"},
+{s:4,q:"管理的精髓是？",o:["人盯人防守","用制度管人","加班文化","重赏之下必有勇夫"],a:1,e:"制度比你会说话——建立岗位责任制，用制度管人是管理的精髓。"},
+{s:4,q:"蒙牛用人原则中，'有德无才'的人应该？",o:["优先使用","培养使用","限制使用","坚决不用"],a:1,e:"有德有才优先使用、有德无才培养使用、无德有才限制使用、无德无才坚决不用。"},
+{s:4,q:"员工跳槽的原因不包括？",o:["只加担子不加票子","只给训斥不给面子","只讲奉献不讲回报","业绩与效益挂钩"],a:3,e:"跳槽五因：只加担子不加票子、只给训斥不给面子、只管员工不管自己、只顾客户不顾员工、只讲奉献不讲回报。业绩与效益挂钩恰恰是留人措施。"},
+// 第五步
+{s:5,q:"下列不属于微小企业最常见法律形态的是？",o:["个体工商户","个人独资企业","合伙企业","股份有限公司"],a:3,e:"微小企业最常见的四种形态：个体工商户、个人独资企业、合伙企业、有限责任公司。"},
+{s:5,q:"关于选择法律形态，正确的说法是？",o:["听专家的一定没错","哪种便宜选哪种","别人的意见只能参考，企业得你自己办，要有主见","跟朋友保持一致"],a:2,e:"不同形态各有利弊应全面综合考虑；采用他人建议的形态一定要弄清原因，千万不被别人的意见左右。"},
+{s:5,q:"下列哪项不是选择法律形态的主要考虑因素？",o:["企业规模","行业类型和发展前景","业主星座","创业资金多少"],a:2,e:"主要考虑：企业规模、行业前景、业主/投资者数量、资金多少、创业者观念（个人决策还是协商合作）。"},
+// 第六步
+{s:6,q:"与新办企业相关的基本法律不包括？",o:["企业法","合同法","劳动法","公司法以外的刑法"],a:3,e:"基本法律：企业法、民法通则、合同法、劳动法；另有会计法、税法、消保法、反不正当竞争法、保险法、环保法等。"},
+{s:6,q:"养老、医疗、伤残、失业、生育五项社会保险是？",o:["自愿参加","强制性，按时足额缴纳","效益好才交","只给管理层缴纳"],a:1,e:"社会保险具有强制性，企业必须按时足额为员工缴纳。"},
+{s:6,q:"工商行政登记的作用是？",o:["缴纳税款","明确企业法律地位，获得合法身份","购买保险","招聘员工"],a:1,e:"工商登记如同公民办理户口，让企业获得合法身份（营业执照与经营许可）。"},
+// 第七步
+{s:7,q:"启动资金的构成是？",o:["固定资产投资＋流动资金","房租＋工资","设备＋装修","本金＋利息"],a:0,e:"启动资金＝投资（固定资产：价值高使用期长）＋流动资金（日常运转开支）。"},
+{s:7,q:"流动资金应至少保证支付多少个月的全部费用？",o:["1 个月","3 个月","6 个月","12 个月"],a:1,e:"流动资金最少保证支付前 3 个月的全部费用：原材料储藏、工资、租金、保险、促销、其他。"},
+{s:7,q:"下列属于固定资产投资的是？",o:["月度工资","购买生产设备","水电费","广告促销费"],a:1,e:"投资（固定资产）指价值较高、使用寿命较长的物资：企业用地建筑、设备机器、车辆、办公家具。"},
+// 第八步
+{s:8,q:"确定产品价格的两种基本方法是？",o:["成本加价法与竞争价格法","薄利多销法与高价法","打折法与返利法","招标法与议价法"],a:0,e:"成本加价法（弄清成本构成含折旧后加利润）与竞争价格法（参照对手价格），通常结合使用。"},
+{s:8,q:"按课件折旧率，机动车辆的年折旧率是？",o:["20%","10%","5%","不折旧"],a:1,e:"工具设备 20%、机动车辆 10%、办公家具 20%、店铺 5%、工厂建筑 20%、土地不折旧。"},
+{s:8,q:"利润的计算公式是？",o:["利润=收入−成本","利润=现金流入","利润=售价−进价","利润=资产−负债"],a:0,e:"销售收入−经营成本＝利润；只知收入不够，必须算清企业是否真有利润。"},
+{s:8,q:"课件例题：原值10万、清理费1000元、残值5000元、用5年，年折旧额为？",o:["20000 元","19200 元","18800 元","10000 元"],a:1,e:"(100000+1000−5000)÷5＝19200 元；年折旧率 19.2%。"},
+// 第九步
+{s:9,q:"创业计划的主要部分不包括？",o:["概要","企业构思","企业财务","竞争对手简历"],a:3,e:"创业计划六部分：概要、企业构思、市场评估、企业组织、企业财务、附件。"},
+{s:9,q:"可行的企业应符合？",o:["能激发创业者、利润足付工资、能筹到资金","投资越大越好","地段越繁华越好","员工越多越好"],a:0,e:"可行企业三标准：激发创业者去创办、产生足够利润支付创业者和员工工资、能筹集到资金。"},
+{s:9,q:"行动计划的第一件事是？",o:["招聘员工","办保险","选择合适的营业地点","宣传企业"],a:2,e:"九件事依次：选址→筹资→注册→水电电话→设备→存货→招聘→保险→宣传。"},
+// 第十步
+{s:10,q:"开业三到六个月后通常出现几种经营情况？",o:["一种：稳定","两种：好与坏","三种：顺利、如预期、业绩差","四种：盈亏平衡、增长、衰退、破产"],a:2,e:"①顺利达预期→加速发展；②生存没问题→逐步优化；③业绩差份额萎缩→果断应对危机。"},
+{s:10,q:"现代企业良好运行五大原则中，'销售功能'与'制造功能'的关系是？",o:["销售功能大于制造功能","制造功能大于销售功能","两者相等","先制造后销售"],a:0,e:"先开发市场再考虑产品——企业的销售功能要大于制造功能。"},
+{s:10,q:"创业者生存与发展的原动力是？",o:["资金","学习和创新","运气","关系"],a:1,e:"市场、科技、对手、传播方式、观念都在变化，顺应变化是生存的必备条件——学习和创新是原动力。"}
+];
+
+/* ============ 数据：适合度测评（24题） ============ */
+const SUIT = [
+"你是否曾经为了某个理想而设下两年以上的长期计划，并且按计划进行直到完成？",
+"在学校和家庭生活中，你是否能在没有父母及师长的督促下，就自动完成分派的工作？",
+"你是否喜欢独自完成自己的工作，并且做得很好？",
+"与朋友在一起时，朋友是否常寻求你的指引和建议？你是否曾被推举为领导者？",
+"求学时期，你有没有赚钱的经验？你喜欢储蓄吗？",
+"你是否能够专注地投入个人兴趣连续十小时以上？",
+"你是否有保存重要资料并井井有条整理的习惯，以备随时查阅？",
+"平时生活中你是否热衷于社区服务工作？你关心别人的需要吗？",
+"不论成绩如何，你是否喜欢音乐、艺术、体育以及童军活动课程？",
+"求学期间，你是否曾带动同学完成一项由你领导的大型活动（运动会、比赛、宣传等）？",
+"你喜欢在竞赛中看到自己表现良好吗？",
+"为别人工作时发现管理方式不当，你是否会想出改进办法并建议？",
+"需要别人支援时，你是否能充满自信地要求，并说服别人帮助你？",
+"需要经济支援时，你是否也能说服别人掏钱帮助你（募款、义卖时自信而不害羞）？",
+"完成重要工作时，你总是给自己足够时间仔细完成，而绝不匆忙草率？",
+"参加重要聚会时你是否准时赴约？平时你有时间观念、能充分运用时间吗？",
+"你是否有能力安排一个恰当的环境，让自己不受干扰、有效率地专心工作？",
+"你交往的朋友中，是否有许多有成就、有智慧、有眼光远见的人物？",
+"你在社区或学校社团中，被认为是受欢迎的人物吗？",
+"你自认是个好的理财人物吗？储蓄到一定数额时能想出生财计划、钱滚钱吗？",
+"你愿意为钱辛苦工作吗？你可以为了赚钱而牺牲个人娱乐吗？",
+"你有足够责任感为自己完成的工作负起责任吗？你总是独自挑起担子、认真执行吗？",
+"你在工作时，是否有足够的耐心与耐力？",
+"你是否能在很短的时间内结交许多新朋友，并让他们对你留下深刻印象？"
+];
+
+const SUIT_BANDS = [
+{min:21,max:24,cls:"linear-gradient(135deg,#0eaf6a,#089a63)",t:"21-24 分 · 未来商业巨子",d:"你有无限的潜能，只要懂得掌握时机和运气，你将是未来的商业巨子。祝你成功！"},
+{min:16,max:20,cls:"linear-gradient(135deg,#00b8d4,#1565d8)",t:"16-20 分 · 潜力创业者",d:"你个性中的特质足以使你从小事业慢慢开始，并从妥善管理中获得经验，成为成功的创业者。"},
+{min:11,max:15,cls:"linear-gradient(135deg,#f5a623,#f3792b)",t:"11-15 分 · 适合创业但需补短板",d:"你非常适合自己创业，但在所有答「否」的题目中，你必须分析出自己的问题并加以纠正。"},
+{min:6,max:10,cls:"linear-gradient(135deg,#e2504c,#c73b46)",t:"6-10 分 · 建议在指导下创业",d:"你需要在旁人的指导下去创业，才有创业成功的机会。"},
+{min:0,max:5,cls:"linear-gradient(135deg,#5b7089,#3d5166)",t:"0-5 分 · 暂不适合创业",d:"你目前并不适合创业，应当先训练自己的技术与专业能力。"}
+];
+
+/* ============ 导航 ============ */
+document.getElementById('navLinks').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-view]');if(!a)return;
+  e.preventDefault();showView(a.dataset.view);
+});
+document.body.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-view]');if(!a)return;
+  e.preventDefault();showView(a.dataset.view);
+});
+function showView(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('#navLinks a').forEach(a=>a.classList.toggle('active',a.dataset.view===v));
+  window.scrollTo({top:0});
+}
+
+/* ============ 首页十步地图 ============ */
+const stepMap=document.getElementById('stepMap');
+STEPS.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='step-card';
+  d.innerHTML=`<span class="arrow">→</span><div class="step-num">${i+1}</div><h3>${s.t}</h3><p>${s.q}</p>`;
+  d.onclick=()=>{showView('course');selectStep(i);};
+  stepMap.appendChild(d);
+});
+
+/* ============ 课程渲染 ============ */
+const stepNav=document.getElementById('stepNav'),lessonBox=document.getElementById('lessonBox');
+STEPS.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span class="n">${i+1}</span><span>${s.t}</span>`;
+  b.onclick=()=>selectStep(i);
+  stepNav.appendChild(b);
+});
+function selectStep(i){
+  [...stepNav.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  const s=STEPS[i];
+  lessonBox.innerHTML=`<div class="lesson-head"><div class="big">${i+1}</div><div><h2>第${'一二三四五六七八九十'[i]}步 · ${s.t}</h2><div class="q">💬 ${s.q}</div></div></div>${s.body}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+selectStep(0);
+
+function revealAns(btn){btn.nextElementSibling.classList.toggle('show');}
+
+/* ============ 自测 ============ */
+let qOrder=[],qIdx=0,qScore=0,qAnswered=[];
+const scopeSel=document.getElementById('quizScope');
+STEPS.forEach((s,i)=>{
+  const o=document.createElement('option');o.value=i+1;o.textContent=`第${'一二三四五六七八九十'[i]}步 · ${s.t}`;scopeSel.appendChild(o);
+});
+function startQuiz(){
+  const v=scopeSel.value;
+  qOrder=QUIZ.map((q,i)=>({...q,i})).filter(q=>v==='all'||q.s===Number(v));
+  qIdx=0;qScore=0;qAnswered=new Array(qOrder.length).fill(null);
+  document.getElementById('quizSetup').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizPlay').style.display='block';
+  renderQ();
+}
+function renderQ(){
+  const q=qOrder[qIdx],card=document.getElementById('qCard');
+  const ans=qAnswered[qIdx];
+  document.getElementById('quizPos').textContent=`第 ${qIdx+1} / ${qOrder.length} 题 · 第${'一二三四五六七八九十'[q.s-1]}步`;
+  document.getElementById('quizScore').textContent=qScore;
+  document.getElementById('quizBar').style.width=((qIdx)/qOrder.length*100)+'%';
+  card.innerHTML=`<h3>${qIdx+1}. ${q.q}</h3>`+
+    q.o.map((t,k)=>`<button class="opt" data-k="${k}" onclick="pickAns(${k})" ${ans!==null&&ans!==undefined&&ans!==false?'disabled':''}><span class="k">${'ABCD'[k]}</span>${t}</button>`).join('')+
+    `<div class="explain" id="qExplain"><b>✅ 正确答案：${'ABCD'[q.a]}</b>　${q.e}</div>`;
+  if(ans!==null&&ans!==undefined&&ans!==false){
+    card.querySelectorAll('.opt').forEach(b=>{
+      const k=+b.dataset.k;
+      if(k===q.a)b.classList.add('correct');
+      else if(k===ans)b.classList.add('wrong');
+    });
+    document.getElementById('qExplain').classList.add('show');
+  }
+  document.getElementById('qPrev').style.visibility=qIdx===0?'hidden':'visible';
+  const nb=document.getElementById('qNext');
+  nb.textContent=qIdx===qOrder.length-1?'查看成绩 →':'下一题';
+}
+function pickAns(k){
+  if(qAnswered[qIdx]!==null&&qAnswered[qIdx]!==undefined)return;
+  const q=qOrder[qIdx];
+  qAnswered[qIdx]=k;
+  if(k===q.a)qScore++;
+  renderQ();
+}
+function prevQ(){if(qIdx>0){qIdx--;renderQ();}}
+function nextQ(){
+  if(qAnswered[qIdx]===null||qAnswered[qIdx]===undefined){toast('请先作答本题');return;}
+  if(qIdx<qOrder.length-1){qIdx++;renderQ();}
+  else finishQuiz();
+}
+function finishQuiz(){
+  document.getElementById('quizPlay').style.display='none';
+  const box=document.getElementById('quizResult');box.style.display='block';
+  const pct=Math.round(qScore/qOrder.length*100);
+  let comment=pct>=90?' outstanding！十步知识已经融会贯通，可以信心满满地写创业计划了！':pct>=70?'不错！重点回顾一下答错的步骤，温故而知新。':pct>=50?'基础尚可，建议回到课程把薄弱步骤再学一遍。':'别灰心——失败的原因分析（第一步）告诉我们：创业需要学习培训！回去把十步课程再走一遍吧。';
+  let html=`<div class="q-card result-hero"><div class="score-ring" style="--p:${pct}"><i>${pct}分</i></div>
+  <h3 style="color:var(--navy);font-size:1.3rem">得分：${qScore} / ${qOrder.length}</h3><p style="color:var(--muted)">${comment}</p></div>`;
+  qOrder.forEach((q,i)=>{
+    const ua=qAnswered[i];
+    const uaTxt=(ua===null||ua===undefined)?'未答':'ABCD'[ua];
+    const ok=ua===q.a;
+    html+=`<div class="review-item ${ok?'ok':'no'}"><b>${ok?'✅':'❌'} 第${i+1}题（第${'一二三四五六七八九十'[q.s-1]}步）</b>：${q.q}<br><span style="color:var(--muted)">你的答案：${uaTxt}　|　正确答案：${'ABCD'[q.a]}</span><br><span style="color:var(--muted)">${q.e}</span></div>`;
+  });
+  html+=`<div style="text-align:center;margin-top:16px"><button class="calc-btn" onclick="location.hash='';document.getElementById('quizResult').style.display='none';document.getElementById('quizSetup').style.display='block'">再测一次</button></div>`;
+  box.innerHTML=html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ SWOT ============ */
+function runSwot(){
+  const val=id=>document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const S=val('swS'),W=val('swW'),O=val('swO'),T=val('swT');
+  if(!S.length&&!W.length&&!O.length&&!T.length){toast('请至少填写一项内容');return;}
+  const li=arr=>arr.length?arr.map(x=>`<li>${x}</li>`).join(''):'<li style="opacity:.6">（未填写）</li>';
+  const strongS=S.length>=W.length, strongO=O.length>=T.length;
+  let primary,advice;
+  if(strongS&&strongO){primary="增长性战略（SO）——可行！";advice="优势明显且机会在手：大胆利用优势抓住机会，加快把构思变为行动。";}
+  else if(!strongS&&strongO){primary="扭转型战略（WO）——调整！";advice="外部有机会但内部有短板：先补齐弱点（学技能、找合伙、聘顾问），再借机会翻身。";}
+  else if(strongS&&!strongO){primary="防御性战略（ST）——警惕！";advice="有优势但环境有威胁：发挥优势、紧盯市场变化，准备预案分散风险，不打无把握之仗。";}
+  else{primary="多种经营战略 / 考虑放弃（WT）——慎重！";advice="弱点明显且威胁较大：调整构思方向，或果断放弃此项目另寻机会——努力重要，选择更加重要。";}
+  document.getElementById('swotResult').innerHTML=`
+  <div class="strat-grid">
+    <div class="strat" style="border-color:var(--good)"><h5>SO · 增长性战略</h5><p>优势×机会 → <b>可行</b>。利用长处抓住机会。</p><ul style="padding-left:18px;font-size:.86rem;color:var(--muted)">${li(S.slice(0,3).map(x=>'优势：'+x).concat(O.slice(0,3).map(x=>'机会：'+x)))}</ul></div>
+    <div class="strat" style="border-color:var(--warn)"><h5>WO · 扭转型战略</h5><p>弱点×机会 → <b>调整</b>。补短板借外力。</p><ul style="padding-left:18px;font-size:.86rem;color:var(--muted)">${li(W.slice(0,3).map(x=>'需补：'+x).concat(O.slice(0,2).map(x=>'可借：'+x)))}</ul></div>
+    <div class="strat" style="border-color:#7a5af5"><h5>ST · 防御性战略</h5><p>优势×威胁 → <b>防御</b>。以优势对冲风险。</p><ul style="padding-left:18px;font-size:.86rem;color:var(--muted)">${li(S.slice(0,2).map(x=>'靠它：'+x).concat(T.slice(0,3).map(x=>'防它：'+x)))}</ul></div>
+    <div class="strat" style="border-color:var(--bad)"><h5>WT · 退出/多元战略</h5><p>弱点×威胁 → <b>放弃或转型</b>。止损也是智慧。</p><ul style="padding-left:18px;font-size:.86rem;color:var(--muted)">${li(W.slice(0,2).map(x=>'弱：'+x).concat(T.slice(0,2).map(x=>'险：'+x)))}</ul></div>
+  </div>
+  <div class="result-box"><h3 style="margin-bottom:8px">🧭 综合建议：${primary}</h3><p style="color:#c6d8f0">${advice}</p></div>`;
+  document.getElementById('swotResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ============ 适合度测评 ============ */
+const suitAns=new Array(SUIT.length).fill(null);
+const suitList=document.getElementById('suitList');
+SUIT.forEach((t,i)=>{
+  const d=document.createElement('div');d.className='test-item';
+  d.innerHTML=`<span class="no">${i+1}</span><p>${t}</p><div class="yn"><button onclick="suitPick(${i},1,this)">是</button><button onclick="suitPick(${i},0,this)">否</button></div>`;
+  suitList.appendChild(d);
+});
+function suitPick(i,v,btn){
+  suitAns[i]=v;
+  const p=btn.parentElement;
+  p.querySelectorAll('button').forEach(b=>b.classList.remove('sel-yes','sel-no'));
+  btn.classList.add(v?'sel-yes':'sel-no');
+  document.getElementById('suitCount').textContent=`已答 ${suitAns.filter(x=>x!==null).length} / ${SUIT.length}`;
+}
+function calcSuit(){
+  const n=suitAns.filter(x=>x!==null).length;
+  if(n<SUIT.length){toast(`还有 ${SUIT.length-n} 题未作答，请完成全部题目`);return;}
+  const score=suitAns.filter(x=>x===1).length;
+  const band=SUIT_BANDS.find(b=>score>=b.min&&score<=b.max);
+  const noList=SUIT.map((t,i)=>suitAns[i]===0?{t,i}:null).filter(Boolean);
+  let html=`<div class="band" style="background:${band.cls}"><h3>你的得分：${score} / 24</h3><div style="font-size:1.05rem">${band.t}</div><p style="margin-top:8px;opacity:.92">${band.d}</p></div>`;
+  if(score>=11&&score<=15&&noList.length){
+    html+=`<div class="card" style="margin-top:14px"><h4 style="color:var(--navy);margin-bottom:10px">📋 你答「否」的题目（建议逐条制定改进计划）</h4>
+    <ul style="padding-left:20px;font-size:.9rem;color:var(--muted)">${noList.map(x=>`<li>第${x.i+1}题：${x.t}</li>`).join('')}</ul>
+    <p style="font-size:.86rem;color:var(--blue);margin-top:10px">💡 参考课件「创业能力增长计划」：向别人学，跟自己比，每天进步一点点！</p></div>`;
+  }
+  document.getElementById('suitResult').innerHTML=html;
+  document.getElementById('suitResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ============ 工具箱 ============ */
+function switchTool(t,btn){
+  document.querySelectorAll('.tool-tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('tool-'+t).classList.add('on');
+}
+const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
+function calcCap(){
+  const g=id=>parseFloat(document.getElementById(id).value)||0;
+  const land=g('c_land'),equip=g('c_equip'),furn=g('c_furn');
+  const rent=g('c_rent'),wage=g('c_wage'),mat=g('c_mat'),misc=g('c_misc');
+  const invest=land+equip+furn;
+  const month=rent+wage+mat+misc;
+  const liquid=month*3;
+  const total=invest+liquid;
+  const reserve=total*0.1;
+  document.getElementById('capResult').innerHTML=`<div class="result-box">
+  <div>你需要准备的启动资金约为</div><div class="big">¥ ${fmt(total+reserve)}</div>
+  <table>
+  <tr><td>🏗️ 固定资产投资（场地+设备+家具）</td><td>¥ ${fmt(invest)}</td></tr>
+  <tr><td>🔁 流动资金（月开支 ¥${fmt(month)} × 3 个月）</td><td>¥ ${fmt(liquid)}</td></tr>
+  <tr><td>🛟 建议额外留 10% 保底款</td><td>¥ ${fmt(reserve)}</td></tr>
+  </table>
+  <p style="font-size:.85rem;color:#9fc3e8;margin-top:10px">⚠️ 新办企业至少运转 3 个月才能支付业主自己的生活费；对照第一步检查你的融资渠道：自筹、亲友、合伙、赊购、银行贷款。</p></div>`;
+}
+function calcDep(){
+  const g=id=>parseFloat(document.getElementById(id).value)||0;
+  const orig=g('d_orig'),clean=g('d_clean'),salv=g('d_salv'),life=g('d_life');
+  if(life<=0){toast('使用年限需大于 0');return;}
+  const dep=(orig+clean-salv)/life;
+  const rate=orig>0?dep/orig*100:0;
+  document.getElementById('depResult').innerHTML=`<div class="result-box">
+  <div>年折旧额</div><div class="big">¥ ${fmt(dep)} /年</div>
+  <table><tr><td>年折旧率</td><td>${fmt(rate)}%</td></tr>
+  <tr><td>月折旧额（÷12）</td><td>¥ ${fmt(dep/12)}</td></tr>
+  <tr><td>计算过程</td><td>（${fmt(orig)} + ${fmt(clean)} − ${fmt(salv)}）÷ ${life}</td></tr></table>
+  <p style="font-size:.85rem;color:#9fc3e8;margin-top:10px">💡 折旧是特殊的非现金成本——制定价格（第八步 成本加价法）时别忘了把它算进成本！</p></div>`;
+}
+function calcBE(){
+  const g=id=>parseFloat(document.getElementById(id).value)||0;
+  const fix=g('b_fix'),price=g('b_price'),vc=g('b_var');
+  const margin=price-vc;
+  if(margin<=0){document.getElementById('beResult').innerHTML=`<div class="result-box"><div class="big" style="color:#ff9a9a">⚠️ 无法保本</div><p>单价未覆盖单位可变成本（毛利 ¥${fmt(margin)}），卖得越多亏得越多——重新考虑定价或压降变动成本！</p></div>`;return;}
+  const qty=Math.ceil(fix/margin);
+  const revenue=qty*price;
+  document.getElementById('beResult').innerHTML=`<div class="result-box">
+  <div>你的月盈亏平衡点</div><div class="big">${qty} 件 /月</div>
+  <table><tr><td>对应保本销售额</td><td>¥ ${fmt(revenue)}</td></tr>
+  <tr><td>单位毛利（单价−可变成本）</td><td>¥ ${fmt(margin)} /件</td></tr>
+  <tr><td>卖出 ${qty+Math.ceil(qty*0.2)} 件时月利润</td><td>¥ ${fmt((qty+Math.ceil(qty*0.2))*margin-fix)}</td></tr></table>
+  <p style="font-size:.85rem;color:#9fc3e8;margin-top:10px">💡 固定成本（房租、折旧）不随产销变化，可变成本（原料、计件工资）随产销变化——低于保本销量就是亏本经营。</p></div>`;
+}
+
+
+/* ============================================================
+   通用：转义 / 下载 / Canvas 报告 / 极简 PDF 生成（无第三方依赖）
+   ============================================================ */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function dlBlob(blob,name){
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},900);
+  toast('已生成 '+name);
+}
+function dataUrlBytes(d){
+  const bin=atob(d.split(',')[1]),u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return u;
+}
+function utf16Hex(s){let h='FEFF';for(let i=0;i<s.length;i++)h+=s.charCodeAt(i).toString(16).padStart(4,'0');return '<'+h+'>';}
+function pdfDateStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return "(D:"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+"+08'00')";
+}
+/* 把一张 JPEG 铺进 A4 单页 PDF */
+function pdfFromJpeg(jpeg,w,h,title){
+  const enc=new TextEncoder(),pw=595.28,ph=841.89;
+  const parts=[],offs=[],pos={v:0};
+  const put=s=>{const u=(typeof s==='string')?enc.encode(s):s;parts.push(u);pos.v+=u.length;};
+  const obj=(n,body)=>{offs[n]=pos.v;put(n+' 0 obj\n'+body+'\nendobj\n');};
+  put('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw.toFixed(2)+' '+ph.toFixed(2)+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offs[4]=pos.v;
+  put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');
+  put(jpeg);
+  put('\nendstream\nendobj\n');
+  const mg=18,aw=pw-mg*2,ah=ph-mg*2,sc=Math.min(aw/w,ah/h),iw=w*sc,ih=h*sc,ix=(pw-iw)/2,iy=(ph-ih)/2;
+  const cs='q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+ix.toFixed(2)+' '+iy.toFixed(2)+' cm /Im0 Do Q';
+  obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  obj(6,'<< /Title '+utf16Hex(title)+' /Producer (SYB Interactive Classroom) /CreationDate '+pdfDateStr()+' >>');
+  const xr=pos.v;
+  let t='xref\n0 7\n0000000000 65535 f \n';
+  for(let i=1;i<=6;i++)t+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  put(t);
+  put('trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+/* ---------- Canvas 排版小工具 ---------- */
+const A4W=1240,A4H=1754;
+function newCanvas(w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.textBaseline='top';
+  return {c,x};
+}
+function F(x,size,weight){x.font=(weight||'400')+' '+size+'px "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif';}
+function wrapT(x,text,maxW){
+  const out=[];let line='';
+  for(const ch of String(text)){line+=ch;if(x.measureText(line).width>maxW){out.push(line.slice(0,-1));line=ch;}}
+  if(line)out.push(line);
+  return out.length?out:[''];
+}
+function rr(x,px,py,w,h,r){
+  const q=Math.max(0,Math.min(r,w/2,h/2));
+  x.beginPath();
+  x.moveTo(px+q,py);
+  x.arcTo(px+w,py,px+w,py+h,q);
+  x.arcTo(px+w,py+h,px,py+h,q);
+  x.arcTo(px,py+h,px,py,q);
+  x.arcTo(px,py,px+w,py,q);
+  x.closePath();
+}
+function fillRR(x,px,py,w,h,r,col){rr(x,px,py,w,h,r);x.fillStyle=col;x.fill();}
+/* 长画布 → 等比缩放到 A4 */
+function packToA4(src,usedH){
+  const {c,x}=newCanvas(A4W,A4H),pad=30;
+  const s=Math.min((A4W-pad*2)/A4W,(A4H-pad*2)/usedH,1.06);
+  const w=A4W*s,h=usedH*s;
+  x.drawImage(src,0,0,A4W,usedH,(A4W-w)/2,pad+(A4H-pad*2-h)/2,w,h);
+  return c;
+}
+function exportCanvas(canvas,name){
+  canvas.toBlob(b=>{if(b)dlBlob(b,name+'.png');else toast('图片生成失败');},'image/png');
+}
+function exportCanvasPdf(canvas,name,title){
+  try{
+    const j=dataUrlBytes(canvas.toDataURL('image/jpeg',0.92));
+    dlBlob(pdfFromJpeg(j,canvas.width,canvas.height,title),name+'.pdf');
+  }catch(err){toast('PDF 生成失败：'+err.message);}
+}
+
+/* ============================================================
+   快速自测：子标签
+   ============================================================ */
+let rbReady=false;
+document.getElementById('qzTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-qz]');if(!b)return;
+  const tabs=e.currentTarget,k=b.dataset.qz;
+  Array.from(tabs.children).forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.qz-pane').forEach(p=>p.classList.toggle('on',p.id==='qz-'+k));
+  if(k==='rainbow'&&!rbReady){rbReady=true;rbBoot();}
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ============================================================
+   DISC 行为风格测评（24 题 · 最/非 双选计分）
+   ============================================================ */
+const DISC_Q=[
+{q:'面对一项新任务，我通常会',o:[{t:'先收集信息、列出计划，再动手',k:'C'},{t:'立刻上手，边做边调整',k:'D'},{t:'按自己熟悉的步骤稳妥推进',k:'S'},{t:'先找人聊一聊，碰出灵感',k:'I'}]},
+{q:'在团队里，我更愿意承担',o:[{t:'活跃气氛、凝聚人心',k:'I'},{t:'拍板决策，并对结果负责',k:'D'},{t:'默默配合，把本职做扎实',k:'S'},{t:'分析数据、把关质量',k:'C'}]},
+{q:'熟人对我的评价更接近',o:[{t:'温和耐心，值得依赖',k:'S'},{t:'果断直接，有魄力',k:'D'},{t:'热情健谈，有感染力',k:'I'},{t:'严谨理性，注重细节',k:'C'}]},
+{q:'与人发生分歧时，我倾向',o:[{t:'摆事实讲道理，用数据说服',k:'C'},{t:'正面沟通，坚持我的立场',k:'D'},{t:'先退一步，维持关系和谐',k:'S'},{t:'敞开聊一聊，找到都舒服的共识',k:'I'}]},
+{q:'我做决定的速度',o:[{t:'挺快，凭热情和直觉',k:'I'},{t:'很快，敢承担风险',k:'D'},{t:'偏慢，需要充分论证',k:'C'},{t:'偏慢，想先听听大家意见',k:'S'}]},
+{q:'我最在意的是',o:[{t:'稳定，和身边人的关系',k:'S'},{t:'把事情做正确、做规范',k:'C'},{t:'结果、进展和胜利',k:'D'},{t:'被认可，现场有乐趣',k:'I'}]},
+{q:'压力很大时，我容易',o:[{t:'变得强势、不耐烦',k:'D'},{t:'找人倾诉，说出来了事',k:'I'},{t:'忍耐适应，自己消化',k:'S'},{t:'变得挑剔、沉默、反复检查',k:'C'}]},
+{q:'我喜欢的做事节奏是',o:[{t:'有条理、有标准、可复盘',k:'C'},{t:'快、有挑战、有掌控感',k:'D'},{t:'规律、可预期、不折腾',k:'S'},{t:'多变、有互动、有新鲜感',k:'I'}]},
+{q:'对规则和流程，我的态度是',o:[{t:'规则必须清晰，并被认真执行',k:'C'},{t:'为目标服务，必要时可变通',k:'D'},{t:'遵守规则让我安心',k:'S'},{t:'大致遵守，别太死板就好',k:'I'}]},
+{q:'我在沟通中最突出的优点是',o:[{t:'耐心倾听，让人放松',k:'S'},{t:'直接坦率，不绕弯子',k:'D'},{t:'生动形象，有说服力',k:'I'},{t:'逻辑严密，考虑周全',k:'C'}]},
+{q:'选择创业方向时，我更像',o:[{t:'看准机会就先上手',k:'D'},{t:'挑自己熟悉、风险小的',k:'S'},{t:'做足市场调研和数据再定',k:'C'},{t:'跟着兴趣和灵感走',k:'I'}]},
+{q:'别人对我的常见抱怨是',o:[{t:'太随意，细节容易漏',k:'I'},{t:'太挑剔，推进偏慢',k:'C'},{t:'太被动，不太表达想法',k:'S'},{t:'太强势，不够有耐心',k:'D'}]},
+{q:'我看待风险的态度',o:[{t:'尽量规避，稳字当头',k:'S'},{t:'风险里有机会，敢搏一把',k:'D'},{t:'量化评估，算清楚再动',k:'C'},{t:'比较乐观，总觉得有办法',k:'I'}]},
+{q:'开会时我通常',o:[{t:'听多于说，支持最终决定',k:'S'},{t:'发言积极，带动现场气氛',k:'I'},{t:'主导议题，推动得出结论',k:'D'},{t:'关注细节和漏洞，提出问题',k:'C'}]},
+{q:'我最不能忍受的是',o:[{t:'突发变动和激烈冲突',k:'S'},{t:'混乱、不专业和出错',k:'C'},{t:'低效、犹豫和拖沓',k:'D'},{t:'被冷落、被当众批评',k:'I'}]},
+{q:'完成一件事之后，我期待',o:[{t:'大家的肯定和一场庆祝',k:'I'},{t:'马上迎接新的目标和挑战',k:'D'},{t:'一切如常，继续安心合作',k:'S'},{t:'复盘总结，把流程改得更好',k:'C'}]},
+{q:'面对客户或合伙人，我习惯',o:[{t:'直奔成交，谈条件和结果',k:'D'},{t:'长期陪伴，慢慢建立信任',k:'S'},{t:'提供完整方案，讲清条款',k:'C'},{t:'先交朋友，处好关系',k:'I'}]},
+{q:'我的办公桌／工作区通常是',o:[{t:'整洁熟悉，很少变动',k:'S'},{t:'有点乱，但有我的风格',k:'I'},{t:'分类明确，一切归位',k:'C'},{t:'随手放，但我找得到',k:'D'}]},
+{q:'学习一项新技能，我偏好',o:[{t:'和同学一起学，互相激励',k:'I'},{t:'有人带着，按步骤来',k:'S'},{t:'系统读资料，先弄懂原理',k:'C'},{t:'直接实战，边干边学',k:'D'}]},
+{q:'当计划被打乱时，我会',o:[{t:'立刻换方案，继续往前推',k:'D'},{t:'重新评估，修订出新的计划',k:'C'},{t:'无所谓，说不定更好玩',k:'I'},{t:'有点不安，想尽快恢复原样',k:'S'}]},
+{q:'我在谈判中的风格是',o:[{t:'用关系和愿景打动对方',k:'I'},{t:'依据数据和条款说话',k:'C'},{t:'愿意让步，不愿僵持',k:'S'},{t:'立场强硬，争取最大利益',k:'D'}]},
+{q:'别人向我求助，我通常',o:[{t:'下指令，让他去做',k:'D'},{t:'先鼓励打气，帮他振作',k:'I'},{t:'分析问题根因，给出方法',k:'C'},{t:'默默接手，替他做完',k:'S'}]},
+{q:'关于时间管理，我',o:[{t:'按既定日程走，习惯稳定',k:'S'},{t:'提前排程，精确到时段',k:'C'},{t:'常被有趣的事打断',k:'I'},{t:'优先做最重要的那件事',k:'D'}]},
+{q:'如果只留一句自我描述',o:[{t:'我要快乐、被喜欢、有舞台',k:'I'},{t:'我要安稳、被需要、长久',k:'S'},{t:'我要赢、要结果、要掌控',k:'D'},{t:'我要专业、正确、经得起检验',k:'C'}]}
+];
+
+const DISC_INFO={
+D:{full:'D · 支配型 Dominance',name:'指挥者',sub:'结果导向 · 敢做决定',color:'#e2504c',
+  kw:['果断','掌控','效率','敢担风险'],
+  adv:['目标感极强，能在混乱中快速拍板，把事推动落地','面对阻力和拒绝不退缩，适合从零到一的开拓','担当和速度让团队很快看到结果，也愿意替别人扛事'],
+  risk:['容易忽略他人感受，被评价为「太强势、没耐心」','追求速度，容易低估细节、合同与流程风险','习惯一个人扛，不善于授权，也不容易开口求助'],
+  role:['创始人 / 项目负责人（第一步、第四步）','市场开拓、大客户销售（第三步）','危机处理与关键节点攻坚（第九步）'],
+  talk:['先说结论，再说理由，别绕弯子','给他明确的目标、权限和时间点，让他自己跑','有异议就直说，他尊重坦率的人，讨厌磨叽'],
+  act:['每周安排一次「只听不说」的谈话，练习收尾再表达','重要决策前强制填一张风险清单（第七、八步的工具）','把 30% 的执行工作交出去，只验收结果']},
+I:{full:'I · 影响型 Influence',name:'推动者',sub:'热情感染 · 善于表达',color:'#f5a623',
+  kw:['热情','表达','感染力','乐观'],
+  adv:['天生会建立关系和信任，把陌生人变成熟人','能点燃现场情绪，团队士气的第一来源','被拒绝也不往心里去，抗挫恢复速度最快'],
+  risk:['重承诺轻执行，容易虎头蛇尾、事情堆到最后','对数字和细节不敏感，账目、合同、排期易出错','很需要被认可，一旦冷场就容易失去动力'],
+  role:['市场营销、品牌传播、直播获客（第三步）','社群与渠道开拓、招商路演（第十步）','融资讲解与团队氛围官（第四步）'],
+  talk:['多给正面反馈和展示舞台，私下再谈问题','把任务拆成带 deadline 的小目标，帮他落地','先聊愿景再落到清单，别一上来就抠细节'],
+  act:['给自己配一个 S 或 C 型的搭档或助理，专门收尾','每件事当场写成清单＋时间，24 小时内发出确认','每天留 1 小时做「不想说话」的账目和复盘工作']},
+S:{full:'S · 稳健型 Steadiness',name:'支持者',sub:'耐心可靠 · 长期主义',color:'#0eaf6a',
+  kw:['耐心','可靠','倾听','稳定'],
+  adv:['答应的事一定做完，是团队里最稳定的交付力','善于倾听，最适合维护长期客户关系','天然的黏合剂，能显著减少团队内耗'],
+  risk:['不主动表达需求，不满会悄悄累积到爆发','抗拒变化，面对转型和取舍决策容易拖延','不敢争取，谈判中常常过度让步'],
+  role:['运营 / 交付 / 客服负责人（第四步、第六步）','供应链、品质与复购管理','合伙人团队中的稳定器与后背'],
+  talk:['提前告知变化，给他适应和准备的时间','用书面确认代替口头催促，避免当众逼问','主动询问他的想法，别等他先开口'],
+  act:['练习说一次「我不同意」，从最小的事开始','给自己定下每月一次「主动谈涨价／谈条件」','有情绪 24 小时内说出来，不要攒到摊牌']},
+C:{full:'C · 谨慎型 Conscientiousness',name:'分析者',sub:'精准求真 · 体系化',color:'#1565d8',
+  kw:['严谨','标准','数据','专业'],
+  adv:['质量和风险的守门人，能提前看见别人看不见的坑','擅长建体系、定标准、做复盘，让企业可复制','决策依据扎实，出错率和返工率最低'],
+  risk:['追求完美导致启动慢，容易错过市场窗口','对人对己都挑剔，无意中打击团队士气','不擅长即兴社交和模糊表达，容易显得冷淡'],
+  role:['财务、法务与风控（第六、七、八步）','产品与技术负责人（第二步）','流程制度、数据与经营管理（第九步）'],
+  talk:['给他数据和书面依据，别只讲感觉和愿景','提前给准备时间，避免当场逼他表态','提意见时说明「标准是什么」，而不是评价他这个人'],
+  act:['给每个决定设一个「最晚动手时间」，到点就上线','把批评改成「一个标准＋一个例子＋一个建议」','每周主动社交一次，把关系当作必修课']}
+};
+
+const DISC_COMBO={
+'D-I':{n:'开拓型创业者',d:'魄力加感染力，既能拍板又能带人，是最典型的「前台创始人」。',tip:'缺人收尾时，务必配一位 S/C 型合伙人。'},
+'D-S':{n:'稳健建设者',d:'对外果断、对内温和，推进有力又不伤人，适合带长期团队。',tip:'小心在关键取舍上因为「不想伤人」而拖太久。'},
+'D-C':{n:'精准决策者',d:'有冲劲也有章法，敢下判断又算得清楚，适合重资产、强合规行业。',tip:'别用同一把尺子要求所有人，容忍 70 分的交付。'},
+'I-D':{n:'魅力型领袖',d:'会讲故事也会执行，天生适合做对外代言人和招商者。',tip:'承诺出去的东西，要有人盯回来。'},
+'I-S':{n:'社群连接者',d:'让人舒服又愿意靠近，做私域、教育、服务型创业最有优势。',tip:'在价格谈判上要有底线，别让好人变成好说话。'},
+'I-C':{n:'创意策划人',d:'灵感与标准并存，能把点子做成可交付的产品和内容。',tip:'警惕「想太多、说太少」，定期把成果推出去试。'},
+'S-D':{n:'温和推动者',d:'平时好商量，关键时刻能扛事、能做硬决定，是最稳的操盘手。',tip:'把你的果断主动说出来，别等别人来发现。'},
+'S-I':{n:'团队黏合剂',d:'关系经营能力一流，客户留存和团队稳定都靠你。',tip:'学会说「不」，你的带宽比人情更值钱。'},
+'S-C':{n:'运营管家',d:'细致、稳定、讲规矩，财务与流程交给你最放心。',tip:'变化来了先动起来再优化，不要等全部想清楚。'},
+'C-D':{n:'理性指挥官',d:'用数据和标准驱动执行，判断快且准，适合专业型创业。',tip:'表达时先肯定人，再指出事，效果翻倍。'},
+'C-I':{n:'专业传播者',d:'能把复杂的东西讲得既准确又动人，适合课程、咨询、技术布道。',tip:'给自己留出不做准备的即兴时间。'},
+'C-S':{n:'品质守门人',d:'标准稳定、执行持久，是口碑和复购背后的人。',tip:'80 分就可以上市面，完美是最大的成本。'},
+'EQ':{n:'均衡切换型',d:'四种风格得分接近，你能根据场景自由切换，适应面很宽。',tip:'「什么都能做」容易被当成「没有不可替代的长板」，请主动认领一个主战场。'},
+'FLAT':{n:'多面平衡型',d:'得分非常平均，说明你尚未形成明显偏好，也可能正在角色转换期。',tip:'回想最近三次真实选择，而不是理想中的自己，再测一次会更准。'}
+};
+
+let discAns=[],discReport=null;
+const DISC_LS='syb_disc_v1';
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+function startDisc(){
+  let restored=null;
+  try{const saved=lsGet(DISC_LS);if(saved){const p=JSON.parse(saved);if(Array.isArray(p)&&p.length===DISC_Q.length)restored=p;}}catch(e){restored=null;}
+  discAns=restored||DISC_Q.map(()=>({m:null,l:null}));
+  discAns=discAns.map(a=>({m:(a&&typeof a.m==='number'&&a.m>=0&&a.m<4)?a.m:null,
+                           l:(a&&typeof a.l==='number'&&a.l>=0&&a.l<4)?a.l:null}));
+  discAns.forEach(a=>{if(a.m===a.l)a.l=null;});
+  document.getElementById('discIntro').style.display='none';
+  document.getElementById('discResult').style.display='none';
+  document.getElementById('discPlay').style.display='block';
+  discRenderAll();discProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function discRenderAll(){
+  document.getElementById('discList').innerHTML=DISC_Q.map((q,i)=>discQHTML(i)).join('');
+}
+function discQHTML(i){
+  const q=DISC_Q[i],a=discAns[i]||{m:null,l:null};
+  const done=(a.m!==null&&a.l!==null);
+  const rows=q.o.map((o,j)=>
+    `<div class="disc-row"><span class="txt">${esc(o.t)}</span>`+
+    `<button class="pick${a.m===j?' on-most':''}" data-q="${i}" data-i="${j}" data-t="m" title="最像自己">最</button>`+
+    `<button class="pick${a.l===j?' on-least':''}" data-q="${i}" data-i="${j}" data-t="l" title="最不像自己">非</button></div>`
+  ).join('');
+  return `<div class="disc-q${done?' done':''}" id="dq${i}">
+    <div class="disc-qt"><span class="n">${i+1}.</span><span>${esc(q.q)}</span><span class="st${done?' ok':''}">${done?'✓ 已完成':(a.m!==null?'还差「最不像」':'待作答')}</span></div>
+    <div class="disc-hd"><span class="l">以下描述</span><span>最像</span><span>最不像</span></div>${rows}</div>`;
+}
+document.getElementById('discList').addEventListener('click',e=>{
+  const b=e.target.closest('.pick');if(!b)return;
+  const i=+b.dataset.q,j=+b.dataset.i,t=b.dataset.t,a=discAns[i];
+  if(t==='m'){a.m=(a.m===j?null:j);if(a.l===a.m)a.l=null;}
+  else{a.l=(a.l===j?null:j);if(a.m===a.l)a.m=null;}
+  document.getElementById('dq'+i).outerHTML=discQHTML(i);
+  discProg();lsSet(DISC_LS,JSON.stringify(discAns));
+});
+function discProg(){
+  const n=discAns.filter(a=>a.m!==null&&a.l!==null).length;
+  document.getElementById('discDone').textContent=n;
+  document.getElementById('discBar').style.width=(n/DISC_Q.length*100)+'%';
+}
+function resetDisc(){
+  discAns=DISC_Q.map(()=>({m:null,l:null}));lsDel(DISC_LS);
+  discRenderAll();discProg();toast('已清空，重新开始');
+}
+function discCalc(){
+  const N=DISC_Q.length,cnt={};
+  ['D','I','S','C'].forEach(k=>cnt[k]={p:0,n:0});
+  discAns.forEach((a,i)=>{
+    const Q=DISC_Q[i];
+    if(!Q)return;
+    if(a.m!==null&&Q.o[a.m])cnt[Q.o[a.m].k].p++;
+    if(a.l!==null&&Q.o[a.l])cnt[Q.o[a.l].k].n++;
+  });
+  return ['D','I','S','C'].map(k=>{
+    const raw=cnt[k].p-cnt[k].n;
+    return {k,p:cnt[k].p,n:cnt[k].n,raw,idx:Math.round((raw+N)/(2*N)*100)};
+  });
+}
+function finishDisc(){
+  const bad=discAns.findIndex(a=>a.m===null||a.l===null);
+  if(bad>=0){
+    toast('还有未答完的题：第 '+(bad+1)+' 题（两栏都要选）');
+    const el=document.getElementById('dq'+bad);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const s=discCalc(),sorted=s.slice().sort((a,b)=>b.idx-a.idx||b.raw-a.raw);
+  const top=sorted[0],sec=sorted[1],last=sorted[3];
+  const spread=top.idx-last.idx;
+  let comboKey,combo;
+  if(spread<6){comboKey='FLAT';combo=DISC_COMBO.FLAT;}
+  else if(top.idx-sec.idx<8){comboKey='EQ';combo=DISC_COMBO.EQ;}
+  else{comboKey=top.k+'-'+sec.k;combo=DISC_COMBO[comboKey]||DISC_COMBO['D-I'];}
+  const info=DISC_INFO[top.k];
+  const lvl=v=>v>=65?'显著高':v>=55?'偏高':v>=45?'中等':v>=35?'偏低':'显著低';
+  discReport={s,sorted,top,sec,last,spread,comboKey,combo,info,lvl,date:new Date()};
+  renderDiscResult();
+}
+function renderDiscResult(){
+  const r=discReport,box=document.getElementById('discResult');
+  document.getElementById('discPlay').style.display='none';
+  document.getElementById('discIntro').style.display='none';
+  box.style.display='block';
+  const bars=r.s.map(s=>`<div class="bar-row"><span class="lb">${s.k} ${DISC_INFO[s.k].name}</span>
+    <span class="bar-tr"><i class="bar-fl" style="width:${s.idx}%;background:${DISC_INFO[s.k].color}"></i></span>
+    <span class="vl">${s.idx}</span>
+    <span style="grid-column:2/4;font-size:.78rem;color:var(--muted);margin-top:-6px">最像 ${s.p} 次 · 最不像 ${s.n} 次 · 相对强度 ${r.lvl(s.idx)}</span></div>`).join('');
+  const dimCards=r.s.map(s=>{
+    const i=DISC_INFO[s.k];
+    return `<div class="box"><h5><span style="width:10px;height:10px;border-radius:50%;background:${i.color};display:inline-block"></span>${i.full} · ${s.idx} 分（${r.lvl(s.idx)}）</h5>
+      <ul><li>${i.sub}。${s.k===r.top.k?'这是你的<b>主导风格</b>，压力下的默认反应。':s.k===r.sec.k?'这是你的<b>辅助风格</b>，熟悉场景下会补位。':(s.idx<45?'这是你的<b>短板区</b>，需要时要有意识地调用。':'这是你的<b>可用区</b>，够用但不突出。')}</li></ul></div>`;
+  }).join('');
+  box.innerHTML=`
+  <div class="res-hero">
+    <div class="kick">DISC 24 题 · 你的主导行为风格</div>
+    <h3>${r.info.name} <span style="font-size:1.05rem;font-weight:700;color:#a8cbe8">（${r.top.k} 型 · ${r.top.idx} 分）</span></h3>
+    <div class="sub">${r.info.sub} ｜ 复合风格：${r.combo.n}</div>
+    <div style="margin-top:10px;color:#dce9f7;font-size:.95rem">${r.combo.d}</div>
+    <div class="tags">${r.info.kw.map(k=>'<span>'+k+'</span>').join('')}<span>次主导 ${r.sec.k} ${DISC_INFO[r.sec.k].name}</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;padding:22px 24px">
+    <h4 style="color:var(--navy);margin-bottom:14px">四维强度指数（平均线 = 50）</h4>${bars}
+    <div class="tip-box" style="margin-top:6px"><b>怎么读：</b>24 题里每题都会给某个维度 +1（最像）或 −1（最不像），换算成 0-100 的相对指数。50 是平均线，<b>高低只代表偏好强度，不代表能力好坏</b>；创业团队要的是四类人齐配，而不是全员同一型。</div>
+  </div>
+
+  <div class="kv">${dimCards}</div>
+
+  <div class="kv">
+    <div class="box"><h5>✅ 你的核心优势</h5><ul>${r.info.adv.map(a=>'<li>'+a+'</li>').join('')}</ul></div>
+    <div class="box"><h5>⚠️ 最需要留意</h5><ul>${r.info.risk.map(a=>'<li>'+a+'</li>').join('')}</ul></div>
+    <div class="box"><h5>🚀 创业中适合站的位置</h5><ul>${r.info.role.map(a=>'<li>'+a+'</li>').join('')}</ul></div>
+    <div class="box"><h5>🤝 别人怎样跟你沟通最有效</h5><ul>${r.info.talk.map(a=>'<li>'+a+'</li>').join('')}</ul></div>
+    <div class="box"><h5>📌 给你的 3 条行动清单</h5><ul>${r.info.act.map(a=>'<li>'+a+'</li>').join('')}</ul></div>
+    <div class="box"><h5>🧩 合伙人搭配建议</h5><ul>
+      <li>你最该找的是 <b>${r.last.k} 型（${DISC_INFO[r.last.k].name}）</b>的搭档——那正是你得分最低、最容易失守的地方。</li>
+      <li>${r.combo.tip}</li>
+      <li>对应第五步：${r.top.k==='D'||r.top.k==='I'?'你适合对外开拓，但注册形态、账目和合同务必交给 S/C 型的人或专业机构把关。':'你适合把内部做扎实，但要刻意安排对外露面、谈客户的固定时间，否则企业会缺增长引擎。'}</li>
+    </ul></div>
+  </div>
+
+  <div class="exp-bar">
+    <button class="btn-exp btn-pdf" onclick="exportDisc('pdf')">⬇ 下载 PDF 报告</button>
+    <button class="btn-exp btn-img" onclick="exportDisc('png')">⬇ 下载图片</button>
+    <button class="chipbtn" onclick="discBack()">← 返回修改答案</button>
+    <span class="tipx">报告含日期与完整解读，可直接打印或发给导师</span>
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function discBack(){
+  document.getElementById('discResult').style.display='none';
+  document.getElementById('discPlay').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function discCanvas(){
+  const r=discReport,W=A4W;
+  const {c,x}=newCanvas(W,3200);
+  let y=0;
+  const g=x.createLinearGradient(0,0,W,250);g.addColorStop(0,'#0b1e3d');g.addColorStop(1,'#0d4d8f');
+  x.fillStyle=g;x.fillRect(0,0,W,232);
+  F(x,22,'700');x.fillStyle='#7fd8ea';x.fillText('DISC 行为风格测评 · 24 题版',60,40);
+  F(x,50,'900');x.fillStyle='#fff';x.fillText('我的主导风格：'+r.info.name+'（'+r.top.k+' 型）',60,76);
+  F(x,24,'400');x.fillStyle='#c6d8f0';x.fillText('复合风格：'+r.combo.n+'    '+r.info.sub,60,150);
+  F(x,20,'400');x.fillStyle='#9fc3e8';x.fillText('生成日期：'+(r.date.getFullYear())+'-'+String(r.date.getMonth()+1).padStart(2,'0')+'-'+String(r.date.getDate()).padStart(2,'0')+'  ·  SYB 智慧创业培训',60,190);
+  y=272;
+  F(x,24,'400');x.fillStyle='#1c2b3a';
+  wrapT(x,r.combo.d,W-120).forEach((l,i)=>x.fillText(l,60,y+i*34));
+  y+=wrapT(x,r.combo.d,W-120).length*34+22;
+
+  F(x,32,'900');x.fillStyle='#0b1e3d';x.fillText('四维强度指数',60,y);y+=58;
+  r.s.forEach(s=>{
+    F(x,25,'800');x.fillStyle='#1c2b3a';x.fillText(s.k+'  '+DISC_INFO[s.k].name,60,y+4);
+    const bx=300,bw=700,bh=28;
+    fillRR(x,bx,y,bw,bh,14,'#e6eef7');
+    fillRR(x,bx,y,bw*Math.max(.02,Math.min(1,s.idx/100)),bh,14,DISC_INFO[s.k].color);
+    F(x,26,'900');x.fillStyle='#0b1e3d';x.textAlign='right';x.fillText(String(s.idx),W-60,y+1);x.textAlign='left';
+    F(x,17,'400');x.fillStyle='#5b7089';x.fillText('最像 '+s.p+' 次 / 最不像 '+s.n+' 次 · '+r.lvl(s.idx),300,y+bh+7);
+    y+=bh+48;
+  });
+  y+=6;
+  const secs=[
+    {t:'核心优势',items:r.info.adv},
+    {t:'最需要留意',items:r.info.risk},
+    {t:'创业中适合站的位置',items:r.info.role},
+    {t:'别人怎样跟你沟通最有效',items:r.info.talk},
+    {t:'给你的 3 条行动清单',items:r.info.act},
+    {t:'合伙人搭配建议',items:[
+      '你最该找 '+r.last.k+' 型（'+DISC_INFO[r.last.k].name+'）的搭档，那正是你得分最低、最容易失守的地方。',
+      r.combo.tip
+    ]}
+  ];
+  secs.forEach(s=>{
+    F(x,28,'900');x.fillStyle='#0b1e3d';x.fillText(s.t,60,y);y+=46;
+    s.items.forEach(it=>{
+      x.beginPath();x.arc(70,y+15,5,0,Math.PI*2);x.fillStyle='#00b8d4';x.fill();
+      F(x,22,'400');x.fillStyle='#1c2b3a';
+      const ls=wrapT(x,it,W-150);
+      ls.forEach((l,i)=>x.fillText(l,92,y+i*32));
+      y+=ls.length*32+10;
+    });
+    y+=16;
+  });
+  F(x,18,'400');x.fillStyle='#8fa8c9';x.fillText('DISC 测评用于自我认知与团队搭配参考，不构成临床心理诊断。内容整理自《SYB 创业培训全课件》第四步「企业的人员组织」。',60,y+8);
+  return packToA4(c,y+50);
+}
+function exportDisc(kind){
+  if(!discReport){toast('请先生成报告');return;}
+  const c=discCanvas(),nm='DISC测评报告_'+discReport.top.k+'型_'+discReport.info.name;
+  if(kind==='pdf')exportCanvasPdf(c,nm,'DISC 行为风格测评报告');
+  else exportCanvas(c,nm);
+}
+
+/* ============================================================
+   生涯彩虹图（舒伯 Super）· 半圆同心弧带生成器
+   横轴＝年龄 0—80 · 每一圈＝一个人生角色 · 弧带粗细＝投入度 0—5
+   ============================================================ */
+const RBG={W:760,H:452,cx:380,cy:372,R:334,r0:62,maxAge:80,axisGap:14};
+const RB_LS='syb_rainbow_v1';
+const RB_PALETTE=['#1565d8','#00b8d4','#f5a623','#7a5af5','#0eaf6a','#e2504c','#0d9488','#c2410c','#4f46e5','#be185d'];
+const RB_STAGES=[{n:'成长期',f:0,t:14,age:'0-14'},{n:'探索期',f:15,t:24,age:'15-24'},{n:'建立期',f:25,t:44,age:'25-44'},{n:'维持期',f:45,t:64,age:'45-64'},{n:'退出期',f:65,t:80,age:'65-80'}];
+
+function rbDefault(){
+  return {age:28,mode:'both',roles:[
+    {id:'r1',name:'子女',color:'#1565d8',
+      a:[{f:0,t:28,l:4}],i:[{f:0,t:35,l:3}]},
+    {id:'r2',name:'学生',color:'#00b8d4',
+      a:[{f:6,t:22,l:4},{f:22,t:26,l:1}],i:[{f:6,t:24,l:5},{f:24,t:60,l:2}]},
+    {id:'r3',name:'休闲者',color:'#f5a623',
+      a:[{f:0,t:10,l:2},{f:22,t:28,l:2}],i:[{f:0,t:80,l:4}]},
+    {id:'r4',name:'公民',color:'#7a5af5',
+      a:[{f:18,t:28,l:1}],i:[{f:18,t:75,l:3}]},
+    {id:'r5',name:'工作者',color:'#0eaf6a',
+      a:[{f:22,t:28,l:4}],i:[{f:20,t:60,l:5}]},
+    {id:'r6',name:'持家者',color:'#e2504c',
+      a:[{f:25,t:28,l:3}],i:[{f:26,t:70,l:4}]}
+  ]};
+}
+let rb=rbDefault(),rbUI={},rbReport=null,rbSeq=100;
+
+/* ---------- 几何 ---------- */
+function rbClampAge(v){v=Math.round(Number(v));if(!isFinite(v))v=0;return Math.max(0,Math.min(RBG.maxAge,v));}
+function rbAng(age){return Math.PI*(1-rbClampAge(age)/RBG.maxAge);}
+function rbPt(r,age){const a=rbAng(age);return [RBG.cx+r*Math.cos(a),RBG.cy-r*Math.sin(a)];}
+function rbArc(r,f,t){
+  const p1=rbPt(r,f),p2=rbPt(r,t);
+  return 'M '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' A '+r.toFixed(2)+' '+r.toFixed(2)+' 0 0 1 '+p2[0].toFixed(2)+' '+p2[1].toFixed(2);
+}
+function rbBand(k){
+  const n=Math.max(1,rb.roles.length),usable=RBG.R-RBG.r0-RBG.axisGap,bh=usable/n;
+  const rIn=RBG.r0+k*bh,rOut=rIn+bh-3;
+  return {bh,rIn,rOut,span:Math.max(4,rOut-rIn)};
+}
+function rbLane(rm,span,which){
+  if(rb.mode!=='both')return rm;
+  return rm+(which==='i'?span*0.24:-span*0.24);
+}
+function rbThick(span,lv){
+  const laneSpan=rb.mode==='both'?span*0.40:span*0.78;
+  return Math.max(2.5,Math.min(laneSpan,laneSpan*lv/5));
+}
+
+/* ---------- 数据存取 ---------- */
+function rbRole(id){for(let i=0;i<rb.roles.length;i++)if(rb.roles[i].id===id)return rb.roles[i];return null;}
+function rbVar(r){return (rbUI[r.id]==='i')?r.i:r.a;}
+function rbSave(show){lsSet(RB_LS,JSON.stringify(rb));if(show)toast('已保存到本机浏览器');}
+function rbLoad(){
+  try{
+    const s=lsGet(RB_LS);if(!s)return false;
+    const p=JSON.parse(s);
+    if(!p||!Array.isArray(p.roles)||!p.roles.length)return false;
+    p.age=rbClampAge(p.age);
+    if(['a','i','both'].indexOf(p.mode)<0)p.mode='both';
+    p.roles.forEach((r,i)=>{
+      r.id=r.id||('x'+i);
+      r.name=String(r.name==null?'角色':r.name).slice(0,8);
+      r.color=/^#[0-9a-fA-F]{6}$/.test(r.color)?r.color:RB_PALETTE[i%RB_PALETTE.length];
+      ['a','i'].forEach(k=>{
+        if(!Array.isArray(r[k]))r[k]=[];
+        r[k]=r[k].map(sg=>{
+          let f=rbClampAge(sg&&sg.f),t=rbClampAge(sg&&sg.t);
+          if(t<f){const q=f;f=t;t=q;}
+          return {f,t,l:Math.max(0,Math.min(5,Math.round(Number(sg&&sg.l)||0)))};
+        });
+      });
+    });
+    rb=p;return true;
+  }catch(e){return false;}
+}
+function rbReset(){
+  rb=rbDefault();rbUI={};rbSeq=100;
+  try{localStorage.removeItem(RB_LS);}catch(e){}
+  document.getElementById('rbAge').value=rb.age;
+  document.getElementById('rbAgeVal').textContent=rb.age;
+  rbModeUI();rbAfter(true);
+  document.getElementById('rbResult').style.display='none';
+  toast('已恢复默认示例');
+}
+function rbBoot(){
+  rbLoad();
+  document.getElementById('rbAge').value=rb.age;
+  document.getElementById('rbAgeVal').textContent=rb.age;
+  rbModeUI();rbAfter(true);
+}
+function rbSetAge(v){rb.age=rbClampAge(v);document.getElementById('rbAgeVal').textContent=rb.age;rbAfter(false);}
+function rbModeUI(){
+  document.querySelectorAll('#rbMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===rb.mode));
+}
+document.getElementById('rbMode').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-m]');if(!b)return;
+  rb.mode=b.dataset.m;rbModeUI();rbAfter(false);
+});
+
+/* ---------- SVG 绘制：半圆同心弧带 ---------- */
+function rbSVG(){
+  const P=[];
+  P.push('<svg viewBox="0 0 '+RBG.W+' '+RBG.H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生涯彩虹图">');
+  for(let a=0;a<=80;a+=10){
+    const p1=rbPt(RBG.r0-6,a),p2=rbPt(RBG.R,a);
+    P.push('<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#e3ecf6" stroke-width="1"/>');
+  }
+  P.push('<path d="'+rbArc(RBG.R,0,80)+'" fill="none" stroke="#c6d5e6" stroke-width="1.5"/>');
+  P.push('<line x1="'+(RBG.cx-RBG.R)+'" y1="'+RBG.cy+'" x2="'+(RBG.cx+RBG.R)+'" y2="'+RBG.cy+'" stroke="#c6d5e6" stroke-width="1.5"/>');
+  for(let a=0;a<=80;a+=5){
+    const maj=(a%10===0);
+    const p1=rbPt(RBG.R,a),p2=rbPt(RBG.R+(maj?7:4),a);
+    P.push('<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#8fa8c9" stroke-width="'+(maj?1.6:1)+'"/>');
+    if(maj){
+      const lp=rbPt(RBG.R+19,a);
+      P.push('<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]-5).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#5b7089">'+a+'</text>');
+    }
+  }
+  rb.roles.forEach((r,k)=>{
+    const B=rbBand(k),rm=(B.rIn+B.rOut)/2;
+    P.push('<path d="'+rbArc(rm,0,80)+'" fill="none" stroke="#f4f8fd" stroke-width="'+B.span.toFixed(2)+'"/>');
+    const draw=(segs,which)=>{
+      segs.forEach(sg=>{
+        let f=rbClampAge(sg.f),t=rbClampAge(sg.t);
+        if(t<f){const q=f;f=t;t=q;}
+        if(sg.l<=0||t<=f)return;
+        const rad=rbLane(rm,B.span,which),w=rbThick(B.span,sg.l);
+        if(which==='i'&&rb.mode==='both'){
+          P.push('<path d="'+rbArc(rad,f,t)+'" fill="none" stroke="#ffffff" stroke-width="'+(w+5).toFixed(2)+'" opacity=".75"/>');
+          P.push('<path d="'+rbArc(rad,f,t)+'" fill="none" stroke="'+r.color+'" stroke-width="'+w.toFixed(2)+'" stroke-dasharray="7 5" opacity=".92"/>');
+        }else{
+          P.push('<path d="'+rbArc(rad,f,t)+'" fill="none" stroke="'+r.color+'" stroke-width="'+w.toFixed(2)+'"'+(which==='i'?' opacity=".9"':'')+'/>');
+        }
+      });
+    };
+    if(rb.mode!=='i')draw(r.a,'a');
+    if(rb.mode!=='a')draw(r.i,'i');
+    const fs=Math.max(9,Math.min(13,B.bh*0.32));
+    const lx=(k%2===0)?(RBG.cx-rm):(RBG.cx+rm);
+    P.push('<line x1="'+lx.toFixed(1)+'" y1="'+RBG.cy+'" x2="'+lx.toFixed(1)+'" y2="'+(RBG.cy+7)+'" stroke="'+r.color+'" stroke-width="2"/>');
+    P.push('<text x="'+lx.toFixed(1)+'" y="'+(RBG.cy+11+fs)+'" text-anchor="middle" font-size="'+fs.toFixed(1)+'" font-weight="800" fill="'+r.color+'">'+esc(r.name)+'</text>');
+  });
+  const ca=rbClampAge(rb.age),q1=rbPt(18,ca),q2=rbPt(RBG.R+2,ca);
+  P.push('<line x1="'+q1[0].toFixed(1)+'" y1="'+q1[1].toFixed(1)+'" x2="'+q2[0].toFixed(1)+'" y2="'+q2[1].toFixed(1)+'" stroke="#0b1e3d" stroke-width="2" stroke-dasharray="6 5" opacity=".85"/>');
+  P.push('<circle cx="'+q2[0].toFixed(1)+'" cy="'+q2[1].toFixed(1)+'" r="5" fill="#0b1e3d"/>');
+  P.push('<circle cx="'+RBG.cx+'" cy="'+RBG.cy+'" r="'+(RBG.r0-10)+'" fill="#f4f8fd" stroke="#dde7f2"/>');
+  P.push('<text x="'+RBG.cx+'" y="'+(RBG.cy-26)+'" text-anchor="middle" font-size="17" font-weight="900" fill="#0b1e3d">我</text>');
+  P.push('<text x="'+RBG.cx+'" y="'+(RBG.cy-4)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#1565d8">'+ca+' 岁</text>');
+  P.push('<text x="'+RBG.cx+'" y="'+(RBG.cy+16)+'" text-anchor="middle" font-size="10" fill="#5b7089">'+(rb.mode==='both'?'实际·理想':(rb.mode==='a'?'实际版':'理想版'))+'</text>');
+  P.push('<text x="'+RBG.cx+'" y="'+(RBG.H-8)+'" text-anchor="middle" font-size="11.5" fill="#5b7089">外圈＝年龄 0—80 岁 · 每一圈＝一个人生角色 · 弧带越粗＝投入度越高（0→5）</text>');
+  P.push('</svg>');
+  document.getElementById('rbSvg').innerHTML=P.join('');
+}
+
+/* ---------- 角色编辑器 ---------- */
+function rbEditor(){
+  document.getElementById('rbRoles').innerHTML=rb.roles.map((r,k)=>{
+    const v=(rbUI[r.id]==='i')?'i':'a',segs=v==='i'?r.i:r.a;
+    const rows=segs.map((sg,j)=>
+      '<div class="rb-seg">'+
+      '<input type="number" data-f="f" data-j="'+j+'" min="0" max="80" step="1" value="'+sg.f+'" title="起始年龄">'+
+      '<input type="number" data-f="t" data-j="'+j+'" min="0" max="80" step="1" value="'+sg.t+'" title="结束年龄">'+
+      '<span class="lv"><input type="range" data-f="l" data-j="'+j+'" min="0" max="5" step="1" value="'+sg.l+'"><span class="lvb">'+(sg.l===0?'不投入':sg.l+'/5')+'</span></span>'+
+      '<button class="x" data-act="delseg" data-j="'+j+'" title="删除这段">×</button></div>').join('');
+    return '<div class="rb-role" data-id="'+r.id+'">'+
+      '<div class="rb-rh"><span class="rb-dot" style="background:'+r.color+'"></span>'+
+      '<input class="rb-name" data-f="name" value="'+esc(r.name)+'" maxlength="8" title="角色名称（第 '+(k+1)+' 圈，由内到外）">'+
+      '<input type="color" class="rb-color" data-f="color" value="'+r.color+'" title="颜色">'+
+      '<button class="rb-mini" data-act="delrole" style="width:auto;color:#e2504c" title="删除该角色">删除</button></div>'+
+      '<div class="rb-vt"><button data-act="vt" data-v="a" class="'+(v==='a'?'on':'')+'">实际版（已经投入）</button>'+
+      '<button data-act="vt" data-v="i" class="'+(v==='i'?'on i':'')+'">理想版（希望投入）</button></div>'+
+      '<div class="disc-hd" style="grid-template-columns:1fr 1fr 1.6fr 26px;margin-bottom:6px"><span class="l">起始岁</span><span>结束岁</span><span style="text-align:left;padding-left:8px">投入度 0—5</span><span></span></div>'+
+      (rows||'<div class="rb-empty">还没有'+(v==='a'?'「实际」':'「理想」')+'年龄段，点下面按钮添加</div>')+
+      '<button class="rb-mini" data-act="addseg">＋ 添加'+(v==='a'?'实际':'理想')+'年龄段</button></div>';
+  }).join('');
+}
+function rbAddRole(){
+  if(rb.roles.length>=10){toast('最多 10 个角色，圈层太多会看不清');return;}
+  const id='r'+(++rbSeq);
+  rb.roles.push({id,name:'角色'+(rb.roles.length+1),color:RB_PALETTE[rb.roles.length%RB_PALETTE.length],
+    a:[{f:20,t:45,l:3}],i:[{f:20,t:55,l:4}]});
+  rbUI[id]='a';rbAfter(true);
+  toast('已添加角色，可改名、改颜色');
+}
+document.getElementById('rbRoles').addEventListener('click',e=>{
+  const card=e.target.closest('.rb-role');if(!card)return;
+  const r=rbRole(card.dataset.id);if(!r)return;
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const act=b.dataset.act;
+  if(act==='vt'){rbUI[r.id]=b.dataset.v;rbAfter(true);return;}
+  if(act==='addseg'){
+    const arr=rbVar(r);
+    const f=arr.length?Math.min(79,Math.max.apply(null,arr.map(s=>s.t))):20;
+    const t=Math.min(80,f+15);
+    arr.push({f:f,t:Math.max(f+1,t),l:3});
+    rbAfter(true);return;
+  }
+  if(act==='delseg'){rbVar(r).splice(+b.dataset.j,1);rbAfter(true);return;}
+  if(act==='delrole'){
+    if(rb.roles.length<=2){toast('至少保留 2 个角色');return;}
+    rb.roles=rb.roles.filter(x=>x.id!==r.id);rbAfter(true);return;
+  }
+});
+document.getElementById('rbRoles').addEventListener('input',e=>{
+  const card=e.target.closest('.rb-role');if(!card)return;
+  const r=rbRole(card.dataset.id);if(!r)return;
+  const el=e.target,f=el.dataset.f;if(!f)return;
+  if(f==='name'){r.name=el.value.slice(0,8);rbAfter(false);return;}
+  if(f==='color'){r.color=el.value;const d=card.querySelector('.rb-dot');if(d)d.style.background=r.color;rbAfter(false);return;}
+  const j=+el.dataset.j,arr=rbVar(r),sg=arr[j];if(!sg)return;
+  if(f==='f'||f==='t'){sg[f]=rbClampAge(el.value);rbAfter(false);return;}
+  if(f==='l'){
+    sg.l=Math.max(0,Math.min(5,Math.round(Number(el.value)||0)));
+    const lb=el.parentNode.querySelector('.lvb');if(lb)lb.textContent=(sg.l===0?'不投入':sg.l+'/5');
+    rbAfter(false);return;
+  }
+});
+function rbAfter(reEditor){
+  rbSVG();
+  if(reEditor)rbEditor();
+  rbSave(false);
+  if(document.getElementById('rbResult').style.display!=='none')rbFinish(true);
+}
+
+/* ---------- 分析 ---------- */
+function rbLevels(r,k){
+  const arr=new Array(81).fill(0);
+  (r[k]||[]).forEach(sg=>{
+    let f=rbClampAge(sg.f),t=rbClampAge(sg.t);
+    if(t<f){const q=f;f=t;t=q;}
+    const l=Math.max(0,Math.min(5,Math.round(Number(sg.l)||0)));
+    if(l<=0||t<=f)return;
+    for(let a=f;a<=t;a++)arr[a]=Math.max(arr[a],l);
+  });
+  return arr;
+}
+function rangesWhere(arr,pred,minLen){
+  const out=[];let st=null;
+  for(let i=0;i<arr.length;i++){
+    if(pred(arr[i])){if(st===null)st=i;}
+    else if(st!==null){if(i-st>=minLen)out.push([st,i-1]);st=null;}
+  }
+  if(st!==null&&arr.length-st>=minLen)out.push([st,arr.length-1]);
+  return out;
+}
+function rbAnalyze(){
+  const roles=rb.roles,sum=a=>a.reduce((s,v)=>s+v,0);
+  const A=roles.map(r=>rbLevels(r,'a')),I=roles.map(r=>rbLevels(r,'i'));
+  const age=rbClampAge(rb.age),lived=age+1,future=Math.max(1,RBG.maxAge-age);
+  const per=roles.map((r,i)=>{
+    let wA=0,wIp=0,wIf=0;
+    for(let a=0;a<=age;a++){wA+=A[i][a];wIp+=I[i][a];}
+    for(let a=age+1;a<=RBG.maxAge;a++)wIf+=I[i][a];
+    return {name:r.name,color:r.color,wA,wIp,wIf,
+      sA:Math.round(wA/(lived*5)*100),
+      sIp:Math.round(wIp/(lived*5)*100),
+      sI:Math.round(sum(I[i])/405*100),
+      yrsA:A[i].slice(0,lived).filter(v=>v>0).length,
+      gap:Math.round((wIp-wA)/(lived*5)*100)};
+  });
+  const conc=[],concI=[];
+  for(let a=0;a<=RBG.maxAge;a++){
+    conc[a]=A.filter(x=>x[a]>0).length;
+    concI[a]=I.filter(x=>x[a]>0).length;
+  }
+  const livedC=conc.slice(0,lived);
+  const gaps=rangesWhere(livedC,v=>v===0,3);
+  const gapYears=gaps.reduce((s,g)=>s+g[1]-g[0]+1,0);
+  const maxC=Math.max.apply(null,livedC.concat([0]));
+  const peaks=rangesWhere(livedC,v=>v===maxC,2).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+  const active=per.filter(p=>p.wA>0).length;
+  const sortedW=per.slice().sort((a,b)=>b.wA-a.wA);
+  const sortedGap=per.slice().sort((a,b)=>b.gap-a.gap);
+  const wArr=per.filter(p=>p.wA>0).map(p=>p.wA);
+  const mean=wArr.length?sum(wArr)/wArr.length:0;
+  const sd=wArr.length>1?Math.sqrt(wArr.reduce((s,v)=>s+(v-mean)*(v-mean),0)/wArr.length):0;
+  const cv=(mean&&wArr.length>1)?sd/mean:0;
+  const gapSum=per.reduce((s,p)=>s+Math.abs(p.wIp-p.wA),0);
+  const totSum=per.reduce((s,p)=>s+p.wIp+p.wA,0);
+  const gapRatio=totSum?gapSum/totSum:0;
+  const futSum=per.reduce((s,p)=>s+p.wIf,0);
+  const futPlan=Math.round(futSum/(future*5*Math.max(1,roles.length))*100);
+  const sc={
+    cover:Math.round(active/Math.max(1,roles.length)*25),
+    bal:Math.round(wArr.length>=2?Math.max(0,1-cv/1.6)*25:0),
+    cont:Math.round(Math.max(0,1-gapYears/lived)*20),
+    fit:Math.round(totSum>0?Math.max(0,1-gapRatio*2.2)*30:0)
+  };
+  sc.total=sc.cover+sc.bal+sc.cont+sc.fit;
+  const stages=RB_STAGES.map(st=>{
+    const f=st.f,t=st.t;let aLv=0,iLv=0,cnt=0,ov=0;
+    for(let a=f;a<=t;a++){
+      let al=0,il=0;
+      A.forEach(x=>{al+=x[a];});I.forEach(x=>{il+=x[a];});
+      iLv+=il;
+      if(a<=age){aLv+=al;cnt+=A.filter(x=>x[a]>0).length;ov++;}
+    }
+    const n=t-f+1;
+    return {n:st.n,age:st.age,
+      aLv:ov>0?(aLv/ov).toFixed(1):null,
+      iLv:(iLv/n).toFixed(1),
+      avgC:ov>0?(cnt/ov).toFixed(1):null,
+      state:t<=age?'已走过':(f>age?'尚未开始':'正在进行')};
+  });
+  const now=age;
+  const nowList=roles.map((r,i)=>({name:r.name,color:r.color,lv:A[i][now],ilv:I[i][now]}));
+  const stageNow=RB_STAGES.filter(st=>now>=st.f&&now<=st.t)[0]||RB_STAGES[0];
+  const top=sortedW[0]||{name:'-',color:'#888888',sA:0,sIp:0,yrsA:0,wA:0,gap:0};
+  const low=sortedW[sortedW.length-1]||top;
+  const bigGap=sortedGap.filter(p=>p.gap>12);
+  const fitPct=Math.round(totSum>0?Math.max(0,1-gapRatio*2.2)*100:0);
+
+  const find=[],sugg=[];
+  find.push({t:'已走过的 '+age+' 年里',c:top.color,x:'投入最多的是「'+top.name+'」（同期强度 '+top.sA+'/100，覆盖 '+top.yrsA+' 年），它就是你目前自我认同的核心。'});
+  if(low.wA===0)find.push({t:'完全空白的角色',c:'#e2504c',x:'「'+low.name+'」在实际版里一点投入都没有——可你的理想版给了它 '+low.sIp+'/100，这一圈不是不需要，是一直没排上。'});
+  else find.push({t:'投入最少的角色',c:low.color,x:'「'+low.name+'」同期强度只有 '+low.sA+'/100（'+low.yrsA+' 年），是最容易被别人占用、被自己牺牲掉的一圈。'});
+  if(gaps.length)find.push({t:'断色的年份',c:'#f5a623',x:'已经走过的 0—'+age+' 岁里，'+gaps.map(g=>g[0]+'—'+g[1]+' 岁')+'几乎没有任何角色投入，人生画面在这里是断开的。'});
+  else find.push({t:'角色连续性',c:'#0eaf6a',x:'0—'+age+' 岁没有明显空窗，角色衔接连续，这是很难得的生涯稳定性。'});
+  if(maxC>=3&&peaks.length)find.push({t:'多角色高峰',c:'#7a5af5',x:peaks[0][0]+'—'+peaks[0][1]+' 岁要同时承担 '+maxC+' 个角色，是典型的「三明治期」，最容易透支。'});
+  if(bigGap.length)find.push({t:'理想与现实的落差',c:'#1565d8',x:'同期比一比，最想补的是「'+bigGap[0].name+'」：理想 '+bigGap[0].sIp+'，实际 '+bigGap[0].sA+'，差 '+bigGap[0].gap+'。'});
+  else find.push({t:'理想与现实的落差',c:'#0eaf6a',x:'在已经走过的岁月里，实际版和理想版基本对得上——你现在过的就是你想要的生活。'});
+  find.push({t:'未来 '+future+' 年的规划度',c:futPlan>=45?'#0eaf6a':'#e2504c',x:'理想版在 '+age+' 岁之后各角色的平均投入强度是 '+futPlan+'/100。'+(futPlan>=45?'后半张彩虹有色，说明你不是只盯着眼前。':'后半张几乎是白的——彩虹图只画到眼前，没有画到一生。')});
+  find.push({t:'此刻（'+now+' 岁）',c:'#0b1e3d',x:'你正处在'+stageNow.n+'（'+stageNow.age+' 岁）。当下实际在投入的角色：'+(nowList.filter(o=>o.lv>0).map(o=>o.name+'（'+o.lv+'/5）').join('、')||'暂无')+'。'});
+
+  if(low.wA===0||low.sA<15)sugg.push('给「'+low.name+'」在本季度安排一段固定投入——你的理想版给它 '+low.sIp+'/100，说明不是不想要，是一直没排上日程。');
+  if(bigGap.length){
+    const g=bigGap[0].name;
+    let act2='把它变成一个可检查的月度动作，写进日历，先做 90 天';
+    if(g==='工作者')act2='每周固定半天做与主业或生意有关的学习、客户拜访';
+    else if(g==='休闲者')act2='每月留 2 个完全不工作的半天，并且写进日程表';
+    else if(g==='持家者')act2='每天固定 1 小时留给家里，手机放到另一个房间';
+    else if(g==='学生')act2='报一门课（比如这套 SYB 培训），每周固定 3 小时';
+    else if(g==='公民')act2='参与一次社区或行业协会事务，把视野放到企业之外';
+    else if(g==='子女')act2='每月一次不带任何任务地陪父母';
+    sugg.push('优先补「'+g+'」：'+act2+'。');
+  }
+  const stuIdx=roles.map(r=>r.name).indexOf('学生');
+  if(stuIdx>=0&&per[stuIdx].sA<10&&per[stuIdx].sIp>0)
+    sugg.push('你已经几乎不再扮演「学生」了（同期 '+per[stuIdx].sA+'/100）。系统学习是成本最低的生涯投资——这套 SYB 课程本身就是在给这一圈上色。');
+  if(maxC>=4&&peaks.length)sugg.push('多角色高峰（'+peaks[0][0]+'—'+peaks[0][1]+' 岁）要提前做减法：能外包的家务、能授权的工作都交出去，别用透支换平衡。');
+  if(gaps.length)sugg.push('断色的年份（'+gaps.map(g=>g[0]+'—'+g[1]+' 岁').join('、')+'）通常是待业、转型或专心照顾家人的阶段。把它们显式标出来，至少补一项低成本投入（学生或休闲者最好补）。');
+  if(futPlan<40)sugg.push('把理想版往后画到 80 岁：'+age+' 岁以后「'+(per.slice().sort((p,q)=>q.wIf-p.wIf)[0].name)+'」是你计划最多的角色，现在就该为它做准备，否则十年后彩虹会断在半空。');
+  if(sc.bal<12)sugg.push('投入过度集中在「'+top.name+'」一圈，生涯抗风险能力弱——一旦它受挫（失业、生意失败、孩子长大），你会同时失去全部支点，请至少再养起一圈。');
+  if(sc.fit<18)sugg.push('同期贴合度只有 '+fitPct+'%，说明你正在「为别人活」的区间。选落差最大的那一个角色，未来 90 天只补它，不要四个一起补。');
+  if(sc.total>=75)sugg.push('生涯结构已经比较健康，接下来守的是「持续性」：每半年重画一次这张图，观察哪一圈在悄悄变细。');
+  if(!sugg.length)sugg.push('结构均衡，继续保持；建议每半年重画一次，并用理想版给下一个十年定方向。');
+  if(sugg.length>6)sugg.length=6;
+
+  return {per,conc,concI,gaps,gapYears,maxC,peaks,active,sortedW,sortedGap,sc,stages,now,nowList,stageNow,
+    top,low,bigGap,find,sugg,roles:roles.length,fitPct,futPlan,age,lived,future};
+}
+
+/* ---------- 结论渲染 ---------- */
+function rbFinish(silent){
+  if(!rb.roles.length){toast('请先添加角色');return;}
+  const a=rbAnalyze();rbReport=a;
+  const box=document.getElementById('rbResult');
+  const grade=a.sc.total>=80?'结构很健康':a.sc.total>=65?'基本均衡，有短板':a.sc.total>=45?'明显失衡，需要调整':'角色过于单薄';
+  const bars=a.per.slice().sort((p,q)=>q.sA-p.sA||q.sIp-p.sIp).map(p=>
+    '<div class="bar-row"><span class="lb">'+esc(p.name)+'</span>'+
+      '<span class="bar-tr" style="position:relative">'+
+      '<i class="bar-fl" style="width:'+p.sA+'%;background:'+p.color+'"></i>'+
+      '<i style="position:absolute;left:'+Math.min(99,p.sIp)+'%;top:-4px;width:3px;height:24px;background:#0b1e3d;border-radius:2px" title="理想 '+p.sIp+'"></i></span>'+
+      '<span class="vl">'+p.sA+'</span></div>').join('');
+  const gapList=a.sortedGap.slice(0,6).map(p=>{
+    const d=p.gap,txt=d>0?('理想多 '+d):d<0?('实际超 '+(-d)):'一致';
+    const col=d>12?'#e2504c':d<-6?'#0eaf6a':'#5b7089';
+    return '<div class="bar-row" style="grid-template-columns:78px 1fr 76px"><span class="lb">'+esc(p.name)+'</span>'+
+      '<span class="bar-tr" style="height:10px"><i class="bar-fl" style="width:'+Math.min(100,Math.abs(d))+'%;background:'+col+'"></i></span>'+
+      '<span class="vl" style="font-size:.76rem;color:'+col+'">'+txt+'</span></div>';
+  }).join('');
+  const stages=a.stages.map(s=>'<div class="s'+(s.state==='正在进行'?' cur':'')+'">'+
+    '<b>'+(s.aLv===null?'—':s.aLv)+'</b><span>'+s.n+'<br>'+s.age+' 岁 · '+s.state+
+    '<br><i style="font-style:normal;color:var(--muted)">理想 '+s.iLv+'</i></span></div>').join('');
+  box.innerHTML=
+    '<div class="res-hero" style="margin-top:8px">'+
+      '<div class="kick">生涯彩虹图 · 结论</div>'+
+      '<h3>生涯平衡指数 '+a.sc.total+' <span style="font-size:1.05rem;font-weight:700;color:#a8cbe8">／ '+grade+'</span></h3>'+
+      '<div class="sub">已走过 '+a.age+' 年：实际覆盖 '+a.active+'/'+a.roles+' 个角色 · 断色 '+a.gapYears+' 年 · 同时最多 '+a.maxC+' 个角色 ｜ 未来 '+a.future+' 年规划度 '+a.futPlan+'/100</div>'+
+      '<div class="tags"><span>角色覆盖 '+a.sc.cover+'/25</span><span>结构均衡 '+a.sc.bal+'/25</span><span>生涯连续 '+a.sc.cont+'/20</span><span>理想贴合 '+a.sc.fit+'/30</span></div>'+
+    '</div>'+
+    '<div class="card" style="margin-top:16px;padding:22px 24px"><h4 style="color:var(--navy);margin-bottom:4px">各角色同期投入强度（只统计 0—'+a.age+' 岁）</h4>'+
+      '<p style="font-size:.8rem;color:var(--muted);margin-bottom:14px">彩色条＝实际 · 黑色细线＝你在理想版里给它的强度</p>'+bars+
+      '<div class="tip-box" style="margin-top:8px"><b>怎么看：</b>强度＝该角色在你已走过的年份里的平均投入度（0—5 折算成 0—100）。圈不是越粗越好，<b>而是「你想要的」和「你实际给的」要尽量对上</b>；黑线明显在彩色条右边，就是欠自己的。</div></div>'+
+    '<div class="kv">'+
+      '<div class="box"><h5>🔍 关键发现</h5><ul>'+a.find.map(f=>'<li><b>'+f.t+'</b>：'+f.x+'</li>').join('')+'</ul></div>'+
+      '<div class="box"><h5>🎯 下一步建议</h5><ul>'+a.sugg.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>'+
+      '<div class="box"><h5>⚖️ 谁欠得最多（理想 − 实际）</h5>'+gapList+'</div>'+
+      '<div class="box"><h5>👤 此刻的你在哪一圈</h5><ul>'+
+        '<li>当前年龄 <b>'+a.now+' 岁</b>，属于 <b>'+a.stageNow.n+'</b>（'+a.stageNow.age+' 岁）。</li>'+
+        '<li>当下实际在投入：'+(a.nowList.filter(o=>o.lv>0).map(o=>esc(o.name)+'（'+o.lv+'/5）').join('、')||'暂无')+'。</li>'+
+        '<li>当下希望投入：'+(a.nowList.filter(o=>o.ilv>0).map(o=>esc(o.name)+'（'+o.ilv+'/5）').join('、')||'暂无')+'。</li>'+
+        '<li>未来 '+a.future+' 年的规划度 <b>'+a.futPlan+'/100</b>（理想版在 '+a.age+' 岁之后的平均投入）。</li></ul></div>'+
+    '</div>'+
+    '<div class="card" style="margin-top:14px;padding:20px 24px"><h4 style="color:var(--navy);font-size:1.05rem;margin-bottom:4px">五个生涯阶段（大字＝已走过部分的平均投入度 0—5，「—」＝尚未开始）</h4><div class="rb-stage">'+stages+'</div></div>'+
+    '<div class="exp-bar">'+
+      '<button class="btn-exp btn-pdf" onclick="exportRb(\'pdf\')">⬇ 下载 PDF</button>'+
+      '<button class="btn-exp btn-img" onclick="exportRb(\'png\')">⬇ 下载图片</button>'+
+      '<button class="chipbtn" onclick="rbSave(true)">💾 保存我的彩虹图</button>'+
+      '<span class="tipx">导出内容包含彩虹图本体与全部结论</span>'+
+    '</div>';
+  box.style.display='block';
+  if(!silent)box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- Canvas 绘制彩虹图（导出用） ---------- */
+function rbDrawOnCanvas(x,tx,ty,s){
+  x.save();x.translate(tx,ty);x.scale(s,s);
+  x.strokeStyle='#e3ecf6';x.lineWidth=1;
+  for(let a=0;a<=80;a+=10){
+    const p1=rbPt(RBG.r0-6,a),p2=rbPt(RBG.R,a);
+    x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke();
+  }
+  x.strokeStyle='#c6d5e6';x.lineWidth=1.5;
+  x.beginPath();x.arc(RBG.cx,RBG.cy,RBG.R,Math.PI,0,false);x.stroke();
+  x.beginPath();x.moveTo(RBG.cx-RBG.R,RBG.cy);x.lineTo(RBG.cx+RBG.R,RBG.cy);x.stroke();
+  for(let a=0;a<=80;a+=5){
+    const maj=(a%10===0);
+    const p1=rbPt(RBG.R,a),p2=rbPt(RBG.R+(maj?7:4),a);
+    x.strokeStyle='#8fa8c9';x.lineWidth=maj?1.6:1;
+    x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke();
+    if(maj){
+      const lp=rbPt(RBG.R+24,a);
+      F(x,12,'700');x.fillStyle='#5b7089';x.textAlign='center';x.textBaseline='middle';
+      x.fillText(String(a),lp[0],lp[1]);
+    }
+  }
+  rb.roles.forEach((r,k)=>{
+    const B=rbBand(k),rm=(B.rIn+B.rOut)/2;
+    x.strokeStyle='#f4f8fd';x.lineWidth=B.span;x.setLineDash([]);
+    x.beginPath();x.arc(RBG.cx,RBG.cy,rm,Math.PI,0,false);x.stroke();
+    const draw=(segs,which)=>{
+      segs.forEach(sg=>{
+        let f=rbClampAge(sg.f),t=rbClampAge(sg.t);
+        if(t<f){const q=f;f=t;t=q;}
+        if(sg.l<=0||t<=f)return;
+        const rad=rbLane(rm,B.span,which),w=rbThick(B.span,sg.l);
+        if(which==='i'&&rb.mode==='both'){
+          x.strokeStyle='#ffffff';x.lineWidth=w+5;x.setLineDash([]);
+          x.beginPath();x.arc(RBG.cx,RBG.cy,rad,-rbAng(f),-rbAng(t),false);x.stroke();
+          x.strokeStyle=r.color;x.lineWidth=w;x.setLineDash([7,5]);
+          x.beginPath();x.arc(RBG.cx,RBG.cy,rad,-rbAng(f),-rbAng(t),false);x.stroke();
+          x.setLineDash([]);
+        }else{
+          x.strokeStyle=r.color;x.lineWidth=w;x.setLineDash([]);
+          x.beginPath();x.arc(RBG.cx,RBG.cy,rad,-rbAng(f),-rbAng(t),false);x.stroke();
+        }
+      });
+    };
+    if(rb.mode!=='i')draw(r.a,'a');
+    if(rb.mode!=='a')draw(r.i,'i');
+    const fs=Math.max(9,Math.min(13,B.bh*0.32)),lx=(k%2===0)?(RBG.cx-rm):(RBG.cx+rm);
+    x.strokeStyle=r.color;x.lineWidth=2;
+    x.beginPath();x.moveTo(lx,RBG.cy);x.lineTo(lx,RBG.cy+7);x.stroke();
+    F(x,fs,'800');x.fillStyle=r.color;x.textAlign='center';x.textBaseline='alphabetic';
+    x.fillText(r.name,lx,RBG.cy+11+fs);
+  });
+  const ca=rbClampAge(rb.age),q1=rbPt(18,ca),q2=rbPt(RBG.R+2,ca);
+  x.strokeStyle='#0b1e3d';x.lineWidth=2;x.setLineDash([6,5]);
+  x.beginPath();x.moveTo(q1[0],q1[1]);x.lineTo(q2[0],q2[1]);x.stroke();x.setLineDash([]);
+  x.fillStyle='#0b1e3d';x.beginPath();x.arc(q2[0],q2[1],5,0,Math.PI*2);x.fill();
+  x.fillStyle='#f4f8fd';x.strokeStyle='#dde7f2';x.lineWidth=1;
+  x.beginPath();x.arc(RBG.cx,RBG.cy,RBG.r0-10,0,Math.PI*2);x.fill();x.stroke();
+  x.textAlign='center';x.textBaseline='alphabetic';
+  F(x,17,'900');x.fillStyle='#0b1e3d';x.fillText('我',RBG.cx,RBG.cy-26);
+  F(x,13,'800');x.fillStyle='#1565d8';x.fillText(ca+' 岁',RBG.cx,RBG.cy-4);
+  F(x,10,'400');x.fillStyle='#5b7089';x.fillText(rb.mode==='both'?'实际·理想':(rb.mode==='a'?'实际版':'理想版'),RBG.cx,RBG.cy+16);
+  F(x,11.5,'400');x.fillStyle='#5b7089';x.fillText('外圈＝年龄 0—80 岁 · 每一圈＝一个人生角色 · 弧带越粗＝投入度越高（0→5）',RBG.cx,RBG.H-8);
+  x.restore();
+}
+
+/* ---------- 导出 ---------- */
+function rbCanvas(){
+  const a=rbReport,W=A4W,ctx=newCanvas(W,2600),c=ctx.c,x=ctx.x;
+  let y=0;
+  const g=x.createLinearGradient(0,0,W,250);g.addColorStop(0,'#0b1e3d');g.addColorStop(1,'#0d4d8f');
+  x.fillStyle=g;x.fillRect(0,0,W,222);
+  const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  F(x,22,'700');x.fillStyle='#7fd8ea';x.fillText('生涯彩虹图 · 舒伯（D. E. Super）Life-Career Rainbow',60,34);
+  F(x,46,'900');x.fillStyle='#fff';x.fillText('我的生涯彩虹图与结论',60,68);
+  F(x,23,'400');x.fillStyle='#c6d8f0';x.fillText('当前年龄 '+a.now+' 岁（'+a.stageNow.n+'） · 角色 '+a.roles+' 个 · 生涯平衡指数 '+a.sc.total+'/100 · 未来规划度 '+a.futPlan+'/100 · 显示'+(rb.mode==='both'?'实际＋理想':(rb.mode==='a'?'仅实际':'仅理想')),60,134);
+  F(x,20,'400');x.fillStyle='#9fc3e8';x.fillText('生成日期 '+ds+'  ·  SYB 智慧创业培训',60,176);
+  y=246;
+  const s=1.16,ch=RBG.H*s;
+  rbDrawOnCanvas(x,(W-RBG.W*s)/2,y,s);
+  y+=ch+22;
+  F(x,30,'900');x.fillStyle='#0b1e3d';x.fillText('生涯平衡指数 '+a.sc.total+' / 100',60,y);y+=46;
+  const seg=[['角色覆盖',a.sc.cover,25,'#1565d8'],['结构均衡',a.sc.bal,25,'#00b8d4'],['生涯连续',a.sc.cont,20,'#0eaf6a'],['理想贴合',a.sc.fit,30,'#f5a623']];
+  let bx=60;F(x,19,'800');
+  seg.forEach(sg=>{
+    const label=sg[0]+' '+sg[1]+' / '+sg[2];
+    const w=Math.round(x.measureText(label).width)+30;
+    if(bx+w>W-60){bx=60;y+=50;}
+    fillRR(x,bx,y,w,40,8,sg[3]);
+    x.fillStyle='#fff';x.textBaseline='top';x.fillText(label,bx+15,y+10);
+    bx+=w+10;
+  });
+  y+=66;
+  F(x,28,'900');x.fillStyle='#0b1e3d';x.fillText('各角色同期投入强度（彩色条＝实际 · 黑线＝理想 · 只统计 0—'+a.age+' 岁）',60,y);y+=44;
+  const barX=200,barW=W-200-160;
+  a.per.slice().sort((p,q)=>q.sA-p.sA||q.sIp-p.sIp).forEach(p=>{
+    F(x,21,'700');x.fillStyle='#1c2b3a';x.textBaseline='top';x.textAlign='left';x.fillText(p.name,60,y+2);
+    fillRR(x,barX,y,barW,22,11,'#e6eef7');
+    fillRR(x,barX,y,barW*Math.max(.01,p.sA/100),22,11,p.color);
+    x.fillStyle='#0b1e3d';x.fillRect(barX+barW*Math.min(1,p.sIp/100)-2,y-6,4,34);
+    F(x,21,'900');x.fillStyle='#0b1e3d';x.textAlign='right';x.fillText(String(p.sA),W-60,y+1);x.textAlign='left';
+    y+=36;
+  });
+  y+=14;
+  const secs=[
+    {t:'关键发现',items:a.find.map(f=>f.t+'：'+f.x)},
+    {t:'下一步建议',items:a.sugg},
+    {t:'五个生涯阶段（大字＝已走过部分的平均投入度）',items:a.stages.map(function(s2){return s2.n+'（'+s2.age+' 岁）'+(s2.state==='尚未开始'?'：尚未开始，理想 '+s2.iLv+'/5':'：实际平均 '+s2.aLv+'/5，理想 '+s2.iLv+'/5，同时平均 '+(s2.avgC||0)+' 个角色');})}
+  ];
+  secs.forEach(sc=>{
+    F(x,28,'900');x.fillStyle='#0b1e3d';x.fillText(sc.t,60,y);y+=46;
+    sc.items.forEach(it=>{
+      x.beginPath();x.arc(70,y+15,5,0,Math.PI*2);x.fillStyle='#00b8d4';x.fill();
+      F(x,22,'400');x.fillStyle='#1c2b3a';
+      const ls=wrapT(x,it,W-150);
+      ls.forEach((l,i)=>x.fillText(l,92,y+i*32));
+      y+=ls.length*32+10;
+    });
+    y+=16;
+  });
+  F(x,18,'400');x.fillStyle='#8fa8c9';x.fillText('投入度为自评数据，本图用于生涯自我规划参考，不构成职业测评诊断。',60,y+8);
+  return packToA4(c,y+44);
+}
+function exportRb(kind){
+  if(!rbReport){toast('请先点「生成我的生涯彩虹结论」');return;}
+  const c=rbCanvas(),nm='生涯彩虹图_'+rb.age+'岁_'+rb.roles.length+'角色';
+  if(kind==='pdf')exportCanvasPdf(c,nm,'生涯彩虹图报告');
+  else exportCanvas(c,nm);
+}
+
+/* ============ toast ============ */
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+</script>
+</body>
+</html>
